@@ -51,7 +51,7 @@
 <p class="Pp">The fields in a channel definition have the following meaning
     (from left to right):</p>
 <dl class="Bl-tag">
-  <dt><a id="Name" class="permalink" href="#Name"><b>Name</b></a></dt>
+  <dt><a id="dtName" class="permalink" href="#dtName"><b>Name</b></a></dt>
   <dd>The channel's name (if the name originally contains a ':' character it has
       to be replaced by '|'). Some TV stations provide a way of deriving a
       &quot;short name&quot; from the channel name, which can be used in
