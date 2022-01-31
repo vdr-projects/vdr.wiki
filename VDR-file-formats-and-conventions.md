@@ -1,83 +1,81 @@
-<html>
-<body>
-<table class="head">
+<table>
   <tr>
-    <td class="head-ltitle">vdr(5)</td>
-    <td class="head-vol">Video Disk Recorder Files</td>
-    <td class="head-rtitle">vdr(5)</td>
+    <td>vdr(5)</td>
+    <td>Video Disk Recorder Files</td>
+    <td>vdr(5)</td>
   </tr>
 </table>
-<div class="manual-text">
-<section class="Sh">
-<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
-<p class="Pp">vdr_files - the Video Disk Recorder Files</p>
+<div>
+<section>
+<h1>NAME</h1>
+<p>vdr_files - the Video Disk Recorder Files</p>
 </section>
-<section class="Sh">
-<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
-<p class="Pp">This page describes the formats of the various files <b>vdr</b>
+<section>
+<h1>DESCRIPTION</h1>
+<p>This page describes the formats of the various files <b>vdr</b>
     uses to store configuration data and recordings.</p>
 </section>
-<section class="Sh">
-<h1 class="Sh" id="SYNTAX"><a class="permalink" href="#SYNTAX">SYNTAX</a></h1>
-<section class="Ss">
-<h2 class="Ss" id="CHANNELS"><a class="permalink" href="#CHANNELS">CHANNELS</a></h2>
-<p class="Pp">The file <i>channels.conf</i> contains the channel configuration.
+<section>
+<h1>SYNTAX</h1>
+<section>
+<h2>CHANNELS</h2>
+<p>The file <i>channels.conf</i> contains the channel configuration.
     Each line defines either a <b>group delimiter</b> or a <b>channel</b>.</p>
-<p class="Pp">A <b>group delimiter</b> is a line starting with a ':' as the very
+<p>A <b>group delimiter</b> is a line starting with a ':' as the very
     first character, followed by arbitrary text. Example:</p>
-<p class="Pp"><b>:First group</b></p>
-<p class="Pp">Group delimiters may also be used to specify the number of the
+<p><b>:First group</b></p>
+<p>Group delimiters may also be used to specify the number of the
     next channel. To do this, the character '@' and a number must immediately
     follow the ':', as in</p>
-<p class="Pp"><b>:@201 First group</b></p>
-<p class="Pp">The given number must be larger than the number of any previous
+<p><b>:@201 First group</b></p>
+<p>The given number must be larger than the number of any previous
     channel (otherwise it is silently ignored).</p>
-<p class="Pp">A group delimiter can also be used to just set the next channel's
+<p>A group delimiter can also be used to just set the next channel's
     number, without an explicit delimiter text, as in</p>
-<p class="Pp"><b>:@201</b></p>
-<p class="Pp">Such a delimiter will not appear in the Channels menu.</p>
-<p class="Pp">A <b>channel definition</b> is a line with channel data, where the
+<p><b>:@201</b></p>
+<p>Such a delimiter will not appear in the Channels menu.</p>
+<p>A <b>channel definition</b> is a line with channel data, where the
     fields are separated by ':' characters. Example:</p>
-<p class="Pp"></p>
-<table class="tbl">
+<p></p>
+<table>
   <tr>
     <td><b>RTL Television,RTL;RTL
       World:12187:hC34M2O0S0:S19.2E:27500:163=2:104=deu;106=deu:105:0:12003:1:1089:0</b></td>
   </tr>
 </table>
-<p class="Pp">The line number of a channel definition (not counting group
+<p>The line number of a channel definition (not counting group
     separators, and based on a possible previous '@...' parameter) defines the
     channel's number in OSD menus and the <i>timers.conf</i> file.</p>
-<p class="Pp">The fields in a channel definition have the following meaning
+<p>The fields in a channel definition have the following meaning
     (from left to right):</p>
-<dl class="Bl-tag">
-  <dt><a id="dtName" class="permalink" href="#dtName"><b>Name</b></a></dt>
+<dl>
+  <dt id="Name"><a href="#Name"><b>Name</b></a></dt>
   <dd>The channel's name (if the name originally contains a ':' character it has
       to be replaced by '|'). Some TV stations provide a way of deriving a
       &quot;short name&quot; from the channel name, which can be used in
       situations where there is not much space for displaying a long name. If a
       short name is available for this channel, it follows the full name and is
       delimited by a comma, as in
-    <p class="Pp"><b>RTL Television,RTL:...</b></p>
-    <p class="Pp">If the short name itself would contain a comma, it is replaced
+    <p><b>RTL Television,RTL:...</b></p>
+    <p>If the short name itself would contain a comma, it is replaced
         with a '.'. Note that some long channel names may contain a comma, so
         the delimiting comma is always the rightmost one.</p>
-    <p class="Pp">If present, the name of the service provider or
+    <p>If present, the name of the service provider or
         &quot;bouquet&quot; is appended to the channel name, separated by a
         semicolon, as in</p>
-    <p class="Pp"><b>RTL Television,RTL;RTL World:...</b></p>
+    <p><b>RTL Television,RTL;RTL World:...</b></p>
   </dd>
-  <dt id="Frequency"><a class="permalink" href="#Frequency"><b>Frequency</b></a></dt>
+  <dt id="Frequency"><a href="#Frequency"><b>Frequency</b></a></dt>
   <dd>The transponder frequency (as an integer). For DVB-S this value is in MHz.
       For DVB-C and DVB-T it can be given either in MHz, kHz or Hz (the actual
       value given will be multiplied by 1000 until it is larger than
     1000000).</dd>
-  <dt id="Parameters"><a class="permalink" href="#Parameters"><b>Parameters</b></a></dt>
+  <dt id="Parameters"><a href="#Parameters"><b>Parameters</b></a></dt>
   <dd>Various parameters, depending on whether this is a DVB-S, DVB-C or DVB-T
       channel. Each parameter consist of a key character, followed by an integer
       number that represents the actual setting of that parameter. The valid key
       characters, their meaning (and allowed values) are
-    <table class="tbl">
+    <table>
       <tr>
         <td><b>B</b></td>
         <td>Bandwidth (1712, 5, 6, 7, 8, 10)</td>
@@ -153,24 +151,24 @@
         <td>hierarchY (0, 1, 2, 4)</td>
       </tr>
     </table>
-    <p class="Pp"><b>Bandwidth:</b> The bandwidth of the channel in MHz (1712 in
+    <p><b>Bandwidth:</b> The bandwidth of the channel in MHz (1712 in
         kHz): (DVB-T/DVB-T2 only).</p>
-    <p class="Pp"><b>Code rate high priority:</b> Forward Error Correction (FEC)
+    <p><b>Code rate high priority:</b> Forward Error Correction (FEC)
         of the high priority stream (DVB-T/DVB-T2). For DVB-S/DVB-S2 this
         parameter specifies the inner FEC scheme. 12 = 1/2, 23 = 2/3, 34 = 3/4,
         ...</p>
-    <p class="Pp"><b>Code rate low priority:</b> Forward Error Correction (FEC)
+    <p><b>Code rate low priority:</b> Forward Error Correction (FEC)
         of the low priority stream (DVB-T/DVB-T2 only). If no hierarchy is used,
         set to 0.</p>
-    <p class="Pp"><b>Guard interval:</b> The guard interval value (DVB-T only):
+    <p><b>Guard interval:</b> The guard interval value (DVB-T only):
         4 = 1/4, 8 = 1/8, 16 = 1/16, 32 = 1/32, 128 = 1/128, 19128 = 19/128,
         19256 = 19/256.</p>
-    <p class="Pp"><b>Inversion:</b> Specifies whether the DVB frontend needs
+    <p><b>Inversion:</b> Specifies whether the DVB frontend needs
         spectral inversion (DVB-T and DVB-C only). This is frontend specific, if
         in doubt, omit.</p>
-    <p class="Pp"><b>Modulation:</b> Specifies the modulation/constellation of
+    <p><b>Modulation:</b> Specifies the modulation/constellation of
         the channel as follows:</p>
-    <table class="tbl">
+    <table>
       <tr>
         <td><b>2</b></td>
         <td>QPSK (DVB-S, DVB-S2, DVB-T, DVB-T2, ISDB-T)</td>
@@ -220,100 +218,100 @@
         <td>QAM256 (DVB-C, DVB-T2)</td>
       </tr>
     </table>
-    <p class="Pp"><b>Pilot mode:</b> The pilot mode (0 = &quot;off&quot;, 1 =
+    <p><b>Pilot mode:</b> The pilot mode (0 = &quot;off&quot;, 1 =
         &quot;on&quot;, 999 = &quot;auto&quot;) for DVB-S2 multiplex (DVB-S2
         only).</p>
-    <p class="Pp"><b>Rolloff:</b> The Nyquist filter rolloff factor for DVB-S
+    <p><b>Rolloff:</b> The Nyquist filter rolloff factor for DVB-S
         (<b>35</b>) and DVB-S2 (<b>35</b>, 25, 20), 35 = 0.35, 25 = 0.25, 20 =
         0.20, DVB-S/DVB-S2 default value is 0.35</p>
-    <p class="Pp"><b>Stream id:</b> Input Stream Identifier (ISI) (<b>0</b>-255)
+    <p><b>Stream id:</b> Input Stream Identifier (ISI) (<b>0</b>-255)
         for DVB-S2 multiplex or Physical Layer Pipe (PLP) id (<b>0</b>-255) for
         DVB-T2 multiplex (DVB-S2/DVB-T2 only, with devices that support
         &quot;multi streaming&quot;).</p>
-    <p class="Pp"><b>T2 System id:</b> Unique identifier (<b>0</b>-65535) of T2
+    <p><b>T2 System id:</b> Unique identifier (<b>0</b>-65535) of T2
         system within the DVB network (DVB-T2).</p>
-    <p class="Pp"><b>Transmission mode:</b> Number of DVB-T OFDM carriers, 32 =
+    <p><b>Transmission mode:</b> Number of DVB-T OFDM carriers, 32 =
         32k, 16 = 16k, 8 = 8k, 4 = 4k, 2 = 2k, 1 = 1k. If in doubt, try 8k.</p>
-    <p class="Pp"><b>SISO/MISO mode:</b> Specifies the
+    <p><b>SISO/MISO mode:</b> Specifies the
         Single-Input/Multiple-Input Single-Output mode (<b>0</b> = SISO, 1 =
         MISO) (DVB-T2).</p>
-    <p class="Pp"><b>Hierarchy:</b> If set to 1, this transponder uses two
+    <p><b>Hierarchy:</b> If set to 1, this transponder uses two
         streams, high priority and low priority. If in doubt, try 0 (off).
         (DVB-T/DVB-T2 only).</p>
-    <p class="Pp"><b>Delivery System:</b> The delivery system (0 = &quot;first
+    <p><b>Delivery System:</b> The delivery system (0 = &quot;first
         generation&quot; (DVB-S/DVB-T), 1 = &quot;second generation&quot;
         (DVB-S2/DVB-T2).</p>
-    <p class="Pp"><b>Polarization:</b> Satellite antenna polarization. H =
+    <p><b>Polarization:</b> Satellite antenna polarization. H =
         horizontal, V = vertical, R = circular right, L = circular left.</p>
-    <p class="Pp">The polarization parameters have no integer numbers following
+    <p>The polarization parameters have no integer numbers following
         them. This is for compatibility with files from older versions and also
         to keep the DVB-S entries as simple as possible.</p>
-    <p class="Pp">The special value <b>999</b> is used for
+    <p>The special value <b>999</b> is used for
         &quot;automatic&quot;, which means the driver will automatically
         determine the proper value (if possible).</p>
-    <p class="Pp">An example of a parameter field for a DVB-T channel might look
+    <p>An example of a parameter field for a DVB-T channel might look
         like this: <b>B8C23D12G8M16T8Y0S0</b></p>
-    <p class="Pp">An example of a parameter field for a DVB-T2 channel might
+    <p>An example of a parameter field for a DVB-T2 channel might
         look like this: <b>B8C23D12G8M16T8Y0P0S1</b></p>
-    <p class="Pp">An example of a parameter field for a DVB-C channel might look
+    <p>An example of a parameter field for a DVB-C channel might look
         like this: <b>C0M64</b></p>
-    <p class="Pp">An example of a parameter field for a DVB-S channel might look
+    <p>An example of a parameter field for a DVB-S channel might look
         like this: <b>HC56M2O35S0</b></p>
-    <p class="Pp">An example of a parameter field for a DVB-S2 channel might
+    <p>An example of a parameter field for a DVB-S2 channel might
         look like this: <b>HC910M2O35S1</b></p>
-    <p class="Pp">Plugins that implement devices that need their own set of
+    <p>Plugins that implement devices that need their own set of
         parameters may store those in the parameters string in arbitrary format
         (not necessarily the &quot;character/number&quot; format listed above).
         The only condition is that the string may not contain colons (':') or
         newline characters.</p>
   </dd>
-  <dt id="Source"><a class="permalink" href="#Source"><b>Source</b></a></dt>
+  <dt id="Source"><a href="#Source"><b>Source</b></a></dt>
   <dd>The signal source of this channel, as defined in the file
       <i>sources.conf</i>.</dd>
-  <dt id="Srate"><a class="permalink" href="#Srate"><b>Srate</b></a></dt>
+  <dt id="Srate"><a href="#Srate"><b>Srate</b></a></dt>
   <dd>The symbol rate of this channel (DVB-S and DVB-C only).</dd>
-  <dt id="VPID"><a class="permalink" href="#VPID"><b>VPID</b></a></dt>
+  <dt id="VPID"><a href="#VPID"><b>VPID</b></a></dt>
   <dd>The video PID (set to '0' for radio channels). If this channel uses a
       separate PCR PID, it follows the VPID, separated by a plus sign, as in
-    <p class="Pp"><b>...:164+17:...</b></p>
-    <p class="Pp">If this channel has a video mode other than 0, the mode
+    <p><b>...:164+17:...</b></p>
+    <p>If this channel has a video mode other than 0, the mode
         follows the pids, separated by an '=' sign, as in</p>
-    <p class="Pp"><b>...:164+17=27:...</b></p>
+    <p><b>...:164+17=27:...</b></p>
   </dd>
-  <dt id="APID"><a class="permalink" href="#APID"><b>APID</b></a></dt>
+  <dt id="APID"><a href="#APID"><b>APID</b></a></dt>
   <dd>The audio PID (either one number, or several, separated by commas). If
       this channel also carries Dolby Digital sound, the Dolby PIDs follow the
       audio PIDs, separated by a semicolon, as in
-    <p class="Pp"><b>...:101,102;103,104:...</b></p>
-    <p class="Pp">If certain audio PIDs broadcast in specific languages, the
+    <p><b>...:101,102;103,104:...</b></p>
+    <p>If certain audio PIDs broadcast in specific languages, the
         language codes for these can be appended to the individual audio or
         Dolby PID, separated by an '=' sign, as in</p>
-    <p class="Pp"><b>...:101=deu,102=eng;103=deu,104=eng:...</b></p>
-    <p class="Pp">Some channels broadcast two different languages in the two
+    <p><b>...:101=deu,102=eng;103=deu,104=eng:...</b></p>
+    <p>Some channels broadcast two different languages in the two
         stereo channels, which can be indicated by adding a second language
         code, delimited by a '+' sign, as in</p>
-    <p class="Pp"><b>...:101=deu,102=eng+spa;103=deu,104=eng:...</b></p>
-    <p class="Pp">The audio type is appended with a separating '@' character, as
+    <p><b>...:101=deu,102=eng+spa;103=deu,104=eng:...</b></p>
+    <p>The audio type is appended with a separating '@' character, as
         in</p>
-    <p class="Pp"><b>...:101=deu@4,102=eng+spa@4,105=@4:...</b></p>
-    <p class="Pp">Note that if there is no language code, there still is the
+    <p><b>...:101=deu@4,102=eng+spa@4,105=@4:...</b></p>
+    <p>Note that if there is no language code, there still is the
         separating '=' if there is an audio type.</p>
-    <p class="Pp"></p>
+    <p></p>
   </dd>
-  <dt id="TPID"><a class="permalink" href="#TPID"><b>TPID</b></a></dt>
+  <dt id="TPID"><a href="#TPID"><b>TPID</b></a></dt>
   <dd>The teletext PID. If this channel also carries DVB subtitles, the DVB
       subtitling PIDs follow the teletext PID, separated by a semicolon, as in
-    <p class="Pp"><b>...:201;2001,2002:...</b></p>
-    <p class="Pp">If certain subtitling PIDs broadcast in specific languages,
+    <p><b>...:201;2001,2002:...</b></p>
+    <p>If certain subtitling PIDs broadcast in specific languages,
         the language codes for these can be appended to the individual
         subtitling PID, separated by an '=' sign, as in</p>
-    <p class="Pp"><b>...:201;2001=deu,2002=eng:...</b></p>
-    <p class="Pp"></p>
+    <p><b>...:201;2001=deu,2002=eng:...</b></p>
+    <p></p>
   </dd>
-  <dt id="Conditional"><a class="permalink" href="#Conditional"><b>Conditional
+  <dt id="Conditional"><a href="#Conditional"><b>Conditional
     access</b></a></dt>
   <dd>A hexadecimal integer defining how this channel can be accessed:
-    <table class="tbl">
+    <table>
       <tr>
         <td><b>0000</b></td>
         <td>Free To Air</td>
@@ -335,31 +333,31 @@
       will be automatically replaced by the actual CA system identifiers
       received from the data stream. If there is more than one CA system id
       broadcast, they will be separated by commas, as in
-    <p class="Pp"><b>...:1702,1722,1801:...</b></p>
-    <p class="Pp">The values are in hex because that's the way they are defined
+    <p><b>...:1702,1722,1801:...</b></p>
+    <p>The values are in hex because that's the way they are defined
         in the &quot;ETR 162&quot; document. Leading zeros may be omitted.</p>
   </dd>
-  <dt id="SID"><a class="permalink" href="#SID"><b>SID</b></a></dt>
+  <dt id="SID"><a href="#SID"><b>SID</b></a></dt>
   <dd>The Service ID of this channel.</dd>
-  <dt id="NID"><a class="permalink" href="#NID"><b>NID</b></a></dt>
+  <dt id="NID"><a href="#NID"><b>NID</b></a></dt>
   <dd>The Network ID of this channel.</dd>
-  <dt id="TID"><a class="permalink" href="#TID"><b>TID</b></a></dt>
+  <dt id="TID"><a href="#TID"><b>TID</b></a></dt>
   <dd>The Transport stream ID of this channel.</dd>
-  <dt id="RID"><a class="permalink" href="#RID"><b>RID</b></a></dt>
+  <dt id="RID"><a href="#RID"><b>RID</b></a></dt>
   <dd>The Radio ID of this channel (typically 0, may be used to distinguish
       channels where NID, TID and SID are all equal).</dd>
 </dl>
-<p class="Pp">A particular channel can be uniquely identified by its
+<p>A particular channel can be uniquely identified by its
     <b>channel&#x00A0;ID</b>, which is a string that looks like this:</p>
-<p class="Pp"><b>S19.2E-1-1089-12003-0</b></p>
-<p class="Pp">The components of this string are the <b>Source</b> (S19.2E),
+<p><b>S19.2E-1-1089-12003-0</b></p>
+<p>The components of this string are the <b>Source</b> (S19.2E),
     <b>NID</b> (1), <b>TID</b> (1089), <b>SID</b> (12003) and <b>RID</b> (0) as
     defined above. The last part can be omitted if it is <b>0</b>, so the above
     example could also be written as S19.2E-1-1089-12003).
   <br/>
   The <b>channel&#x00A0;ID</b> is used in the <i>timers.conf</i> and
     <i>epg.data</i> files to properly identify the channels.</p>
-<p class="Pp">If a channel has both <b>NID</b> and <b>TID</b> set to 0, the
+<p>If a channel has both <b>NID</b> and <b>TID</b> set to 0, the
     <b>channel&#x00A0;ID</b> will use the <b>Frequency</b> instead of the
     <b>TID</b>. For satellite channels an additional offset of 100000, 200000,
     300000 or 400000 is added to that number, depending on the
@@ -368,39 +366,47 @@
     frequency is used for two different transponders, with opposite
     polarization.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="TIMERS"><a class="permalink" href="#TIMERS">TIMERS</a></h2>
-<p class="Pp">The file <i>timers.conf</i> contains the timer setup. Each line
+<section>
+<h2>TIMERS</h2>
+<p>The file <i>timers.conf</i> contains the timer setup. Each line
     contains one timer definition, with individual fields separated by ':'
     characters. Example:</p>
-<p class="Pp"><b>1:10:-T-----:2058:2150:50:5:Quarks &amp; Co:</b></p>
-<p class="Pp">The fields in a timer definition have the following meaning (from
+<p><b>1:10:-T-----:2058:2150:50:5:Quarks &amp; Co:</b></p>
+<p>The fields in a timer definition have the following meaning (from
     left to right):</p>
-<dl class="Bl-tag">
-  <dt id="Flags"><a class="permalink" href="#Flags"><b>Flags</b></a></dt>
+<dl>
+  <dt id="Flags"><a href="#Flags"><b>Flags</b></a></dt>
   <dd>The individual bits in this field have the following meaning:
-    <table class="tbl">
+    <table>
       <tr>
-        <td><b>1</b></td>
+        <td><b>0x0001</b></td>
         <td>the timer is active (and will record if it hits)</td>
       </tr>
       <tr>
-        <td><b>2</b></td>
+        <td><b>0x0002</b></td>
         <td>this is an instant recording timer</td>
       </tr>
       <tr>
-        <td><b>4</b></td>
+        <td><b>0x0004</b></td>
         <td>this timer uses VPS</td>
       </tr>
       <tr>
-        <td><b>8</b></td>
+        <td><b>0x0008</b></td>
         <td>this timer is currently recording (may only be up-to-date with
           SVDRP)</td>
       </tr>
+      <tr>
+        <td><b>0x0010</b></td>
+        <td>this timer was spawned from a pattern timer</td>
+      </tr>
+      <tr>
+        <td><b>0x0020</b></td>
+        <td>this timer will store the recording's name in donerecs.data</td>
+      </tr>
     </table>
-    <p class="Pp">All other bits are reserved for future use.</p>
+    <p>All other bits are reserved for future use.</p>
   </dd>
-  <dt id="Channel"><a class="permalink" href="#Channel"><b>Channel</b></a></dt>
+  <dt id="Channel"><a href="#Channel"><b>Channel</b></a></dt>
   <dd>The channel to record from. This is either the channel number as shown in
       the on-screen menus, or a complete channel ID. When reading
       <i>timers.conf</i> any channel numbers will be mapped to the respective
@@ -409,23 +415,23 @@
       creation of timers when manually editing <i>timers.conf</i>. Also, when
       timers are listed via SVDRP commands, the channels are given as
     numbers.</dd>
-  <dt id="Day"><a class="permalink" href="#Day"><b>Day</b></a></dt>
+  <dt id="Day"><a href="#Day"><b>Day</b></a></dt>
   <dd>The day when this timer shall record.
-    <p class="Pp">If this is a `single-shot' timer, this is the date on which
+    <p>If this is a `single-shot' timer, this is the date on which
         this timer shall record, given in ISO notation (<b>YYYY-MM-DD</b>), as
         in:</p>
-    <p class="Pp"><b>2005-03-19</b></p>
-    <p class="Pp">For compatibility with earlier versions of VDR this may also
+    <p><b>2005-03-19</b></p>
+    <p>For compatibility with earlier versions of VDR this may also
         be just the day of month on which this timer shall record (must be in
         the range <b>1...31</b>).</p>
-    <p class="Pp">In case of a `repeating' timer this is a string consisting of
+    <p>In case of a `repeating' timer this is a string consisting of
         exactly seven characters, where each character position corresponds to
         one day of the week (with Monday being the first day). The character '-'
         at a certain position means that the timer shall not record on that day.
         Any other character will cause the timer to record on that day.
       Example:</p>
-    <p class="Pp"><b>MTWTF--</b></p>
-    <p class="Pp">will define a timer that records on Monday through Friday and
+    <p><b>MTWTF--</b></p>
+    <p>will define a timer that records on Monday through Friday and
         does not record on weekends. Note that only letters may be used here, no
         digits. For compatibility with timers created with earlier versions of
         VDR, the same result could be achieved with <b>ABCDE--</b> (which was
@@ -433,12 +439,12 @@
         version 1.5.3 VDR can use UTF-8 characters to present data to the user,
         but the weekday encoding in the <i>timers.conf</i> file always uses
         single byte characters.</p>
-    <p class="Pp">The day definition of a `repeating' timer may be followed by
+    <p>The day definition of a `repeating' timer may be followed by
         the date when that timer shall hit for the first time. The format for
         this is <b>@YYYY-MM-DD</b>, so a complete definition could look like
         this:</p>
-    <p class="Pp"><b>MTWTF--@2002-02-18</b></p>
-    <p class="Pp">which would implement a timer that records Monday through
+    <p><b>MTWTF--@2002-02-18</b></p>
+    <p>which would implement a timer that records Monday through
         Friday, and will hit for the first time on or after February 18, 2002.
         This <b>first day</b> feature can be used to disable a repeating timer
         for a couple of days, or for instance to define a new Mon...Fri timer on
@@ -446,30 +452,30 @@
         <b>first day</b> date given need not be that of a day when the timer
         would actually hit.</p>
   </dd>
-  <dt id="Start"><a class="permalink" href="#Start"><b>Start</b></a></dt>
+  <dt id="Start"><a href="#Start"><b>Start</b></a></dt>
   <dd>A four digit integer defining when this timer shall <b>start</b>
       recording. The format is <b>hhmm</b>, so <b>1430</b> would mean &quot;half
       past two&quot; in the afternoon.</dd>
-  <dt id="Stop"><a class="permalink" href="#Stop"><b>Stop</b></a></dt>
+  <dt id="Stop"><a href="#Stop"><b>Stop</b></a></dt>
   <dd>A four digit integer defining when this timer shall <b>stop</b> recording.
       The format is the same as for the <b>start</b> time.</dd>
-  <dt id="Priority"><a class="permalink" href="#Priority"><b>Priority</b></a></dt>
+  <dt id="Priority"><a href="#Priority"><b>Priority</b></a></dt>
   <dd>An integer in the range <b>0...99</b>, defining the <b>priority</b> of
       this timer and of recordings created by this timer. <b>0</b> represents
       the lowest value, <b>99</b> the highest. The priority is used to decide
       which timer shall be started in case there are two or more timers with the
       exact same <b>start</b> time. The first timer in the list with the highest
       priority will be used.
-    <p class="Pp">This value is also stored with the recording and is later used
+    <p>This value is also stored with the recording and is later used
         to decide which recording to remove from disk in order to free space for
         a new recording. If the disk runs full and a new recording needs more
         space, an existing recording with the lowest priority (and which has
         exceeded its guaranteed <b>lifetime</b>) will be removed.</p>
-    <p class="Pp">If all available DVB cards are currently occupied, a timer
+    <p>If all available DVB cards are currently occupied, a timer
         with a higher priority will interrupt the timer with the lowest priority
         in order to start recording.</p>
   </dd>
-  <dt id="Lifetime"><a class="permalink" href="#Lifetime"><b>Lifetime</b></a></dt>
+  <dt id="Lifetime"><a href="#Lifetime"><b>Lifetime</b></a></dt>
   <dd>The <b>guaranteed lifetime</b> (in days) of a recording created by this
       timer. <b>0</b> means that this recording may be automatically deleted at
       any time by a new recording with higher priority. <b>99</b> means that
@@ -477,19 +483,65 @@
       range <b>1...98</b> means that this recording may not be automatically
       deleted in favour of a new recording, until the given number of days since
       the <b>start</b> time of the recording has passed by.</dd>
-  <dt id="File"><a class="permalink" href="#File"><b>File</b></a></dt>
+  <dt id="File"><a href="#File"><b>File</b></a></dt>
   <dd>The <b>file name</b> this timer will give to a recording. If the name
       contains any ':' characters, these have to be replaced by '|'. If the name
       shall contain subdirectories, these have to be delimited by '~' (since the
       '/' character may be part of a regular programme name).
-    <p class="Pp">The special keywords <b>TITLE</b> and <b>EPISODE</b>, if
+    <p>The special keywords <b>TITLE</b> and <b>EPISODE</b>, if
         present, will be replaced by the title and episode information from the
         EPG data at the time of recording (if that data is available). If at the
         time of recording either of these cannot be determined, <b>TITLE</b>
         will default to the channel name, and <b>EPISODE</b> will default to a
         blank.</p>
+    <p>The file name can be prepended with a pattern, enclosed in
+        curly braces, as in</p>
+    <p>{Columbo}Movies~TITLE</p>
+    <p>which makes this a &quot;pattern timer&quot;. A pattern timer
+        records every event on the given channel where the title contains the
+        pattern (case sensitive). The following special characters can be used
+        in a pattern:</p>
+    <table>
+      <tr>
+        <td><b>^</b></td>
+        <td>anchor to the beginning of the event's title</td>
+      </tr>
+      <tr>
+        <td><b>$</b></td>
+        <td>anchor to the end of the event's title</td>
+      </tr>
+      <tr>
+        <td><b>*</b></td>
+        <td>match every event</td>
+      </tr>
+      <tr>
+        <td><b>@</b></td>
+        <td>avoid duplicate recordings</td>
+      </tr>
+    </table>
+    <p>If <b>@</b> is used, it must be the very first character of
+        the pattern. If both <b>@</b> and <b>^</b> are used, <b>@</b> must come
+        first. If <b>*</b> is used, it must be the only character in the pattern
+        and may only be prepended with <b>@</b>.</p>
+    <p>In addition to TITLE and EPISODE you can use the following
+        macros to compose the file name (the curly braces are part of the
+        macros):</p>
+    <table>
+      <tr>
+        <td>{&lt;}</td>
+        <td>everything before the matching pattern</td>
+      </tr>
+      <tr>
+        <td>{&gt;}</td>
+        <td>everything after the matching pattern</td>
+      </tr>
+      <tr>
+        <td>{=}</td>
+        <td>the matching pattern itself (just for completeness)</td>
+      </tr>
+    </table>
   </dd>
-  <dt id="Auxiliary"><a class="permalink" href="#Auxiliary"><b>Auxiliary
+  <dt id="Auxiliary"><a href="#Auxiliary"><b>Auxiliary
     data</b></a></dt>
   <dd>An arbitrary string that can be used by external applications to store any
       kind of data related to this timer. The string must not contain any
@@ -497,15 +549,15 @@
       written into the <i>info</i> file of the recording with the '@' tag.</dd>
 </dl>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="SOURCES"><a class="permalink" href="#SOURCES">SOURCES</a></h2>
-<p class="Pp">The file <i>sources.conf</i> defines the codes to be used in the
+<section>
+<h2>SOURCES</h2>
+<p>The file <i>sources.conf</i> defines the codes to be used in the
     <b>Source</b> field of channels in <i>channels.conf</i> and assigns
     descriptive texts to them. Example:</p>
-<p class="Pp"><b>S19.2E Astra 1</b></p>
-<p class="Pp">Anything after (and including) a '#' character is comment.</p>
-<p class="Pp">The first character of the <b>code</b> must be one of</p>
-<table class="tbl">
+<p><b>S19.2E Astra 1</b></p>
+<p>Anything after (and including) a '#' character is comment.</p>
+<p>The first character of the <b>code</b> must be one of</p>
+<table>
   <tr>
     <td><b>A</b></td>
     <td>ATSC</td>
@@ -523,38 +575,38 @@
     <td>Terrestrial</td>
   </tr>
 </table>
-<p class="Pp">and is followed by further data pertaining to that particular
+<p>and is followed by further data pertaining to that particular
     source. In case of <b>S</b>atellite this is the orbital position in degrees,
     followed by <b>E</b> for east or <b>W</b> for west. Plugins may define
     additional sources, using other characters in the range 'A'...'Z'.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="DISEQC"><a class="permalink" href="#DISEQC">DISEQC</a></h2>
-<p class="Pp">The file <i>diseqc.conf</i> defines the <b>DiSEqC</b> control
+<section>
+<h2>DISEQC</h2>
+<p>The file <i>diseqc.conf</i> defines the <b>DiSEqC</b> control
     sequences to be sent to the DVB-S card in order to access a given satellite
     position and/or band. Example:</p>
-<p class="Pp"><b>S19.2E 11700 V 9750 t v W15 [E0 10 38 F0] W15 A W15 t</b></p>
-<p class="Pp">Anything after (and including) a '#' character is comment.</p>
-<p class="Pp">The first word in a parameter line must be one of the codes
+<p><b>S19.2E 11700 V 9750 t v W15 [E0 10 38 F0] W15 A W15 t</b></p>
+<p>Anything after (and including) a '#' character is comment.</p>
+<p>The first word in a parameter line must be one of the codes
     defined in the file <i>sources.conf</i> and tells which satellite this line
     applies to.</p>
-<p class="Pp">Following is the &quot;switch frequency&quot; of the LNB (slof),
+<p>Following is the &quot;switch frequency&quot; of the LNB (slof),
     which is the transponder frequency up to which this entry shall be used; the
     first entry with an slof greater than the actual transponder frequency will
     be used. Typically there is only one slof per LNB, but the syntax allows any
     number of frequency ranges to be defined. Note that there should be a last
     entry with the value <b>99999</b> for each satellite, which covers the upper
     frequency range.</p>
-<p class="Pp">The third parameter defines the polarization to which this entry
+<p>The third parameter defines the polarization to which this entry
     applies. It can be either <b>H</b> for horizontal, <b>V</b> for vertical,
     <b>L</b> for circular left or <b>R</b> for circular right.</p>
-<p class="Pp">The fourth parameter specifies the &quot;local oscillator
+<p>The fourth parameter specifies the &quot;local oscillator
     frequency&quot; (lof) of the LNB to use for the given frequency range. This
     number will be subtracted from the actual transponder frequency when tuning
     to the channel.</p>
-<p class="Pp">The rest of the line holds the actual sequence of DiSEqC actions
+<p>The rest of the line holds the actual sequence of DiSEqC actions
     to be taken. The code letters used here are</p>
-<table class="tbl">
+<table>
   <tr>
     <td><b>t</b></td>
     <td>22kHz tone off</td>
@@ -593,35 +645,34 @@
     <td>wait nn milliseconds (nn may be any positive integer number)</td>
   </tr>
   <tr>
-    <td><b>[xx ...]</b></td>
+    <td><b>[xx&nbsp;...]</b></td>
     <td>hex code sequence (max. 6)</td>
   </tr>
 </table>
 There can be any number of actions in a line, including none at all - in which
   case the entry would be used only to set the LOF to use for the given
   frequency range and polarization.
-<p class="Pp">By default it is assumed that every DVB-S device can receive every
+<p>By default it is assumed that every DVB-S device can receive every
     satellite. If this is not the case in a particular setup, lines of the
   form</p>
-<p class="Pp"><b>1 2 4:</b></p>
-<p class="Pp">may be inserted in the <i>diseqc.conf</i> file, defining the
+<p><b>1 2 4:</b></p>
+<p>may be inserted in the <i>diseqc.conf</i> file, defining the
     devices that are able to receive the satellites following thereafter. In
     this case, only the devices 1, 2 and 4 would be able to receive any
     satellites following this line and up to the next such line, or the end of
     the file. Devices may be listed more than once.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="SATELLITE_CHANNEL_ROUTING_(SCR)"><a class="permalink" href="#SATELLITE_CHANNEL_ROUTING_(SCR)">SATELLITE
-  CHANNEL ROUTING (SCR)</a></h2>
-<p class="Pp">The file <i>scr.conf</i> contains the channel definitions of the
+<section>
+<h2>SATELLITE CHANNEL ROUTING (SCR)</h2>
+<p>The file <i>scr.conf</i> contains the channel definitions of the
     SCR device in use. The format is</p>
-<p class="Pp">channel frequency [pin]</p>
-<p class="Pp">where channel is the SCR device's channel index (0-7), frequency
+<p>channel frequency [pin]</p>
+<p>where channel is the SCR device's channel index (0-7), frequency
     is the user band frequency of the given channel, and pin is an optional pin
     number (0-255). The actual values are device specific and can be found in
     the SCR device's manual.</p>
-<p class="Pp">Examples:</p>
-<p class="Pp"></p>
+<p>Examples:</p>
+<p></p>
 <pre>0 1284
 1 1400
 2 1516
@@ -631,37 +682,35 @@ There can be any number of actions in a line, including none at all - in which
 6 1980
 7 2096
 </pre>
-<p class="Pp">By default it is assumed that the SCR configurations apply to all
+<p>By default it is assumed that the SCR configurations apply to all
     devices, and each device will pick one. If you have several SCR sat cables
     connected to one VDR machine, or if you want to explicitly assign the SCR
     channels to your devices, lines of the form</p>
-<p class="Pp"><b>1 2 4:</b></p>
-<p class="Pp">may be inserted in the <i>scr.conf</i> file, defining the devices
+<p><b>1 2 4:</b></p>
+<p>may be inserted in the <i>scr.conf</i> file, defining the devices
     that are allowed to use the SCR channels thereafter. In this case, only the
     devices 1, 2 and 4 would be allowed to use the SCR channels following this
     line and up to the next such line, or the end of the file. If a device is
     listed more than once, only its first appearance counts.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="REMOTE_CONTROL_KEYS"><a class="permalink" href="#REMOTE_CONTROL_KEYS">REMOTE
-  CONTROL KEYS</a></h2>
-<p class="Pp">The file <i>remote.conf</i> contains the key assignments for all
+<section>
+<h2>REMOTE CONTROL KEYS</h2>
+<p>The file <i>remote.conf</i> contains the key assignments for all
     remote control units. Each line consists of one key assignment in the
     following format:</p>
-<p class="Pp"><b>name.key code</b></p>
-<p class="Pp">where <b>name</b> is the name of the remote control (for instance
+<p><b>name.key code</b></p>
+<p>where <b>name</b> is the name of the remote control (for instance
     KBD for the PC keyboard, or LIRC for the &quot;Linux Infrared Remote
     Control&quot;), <b>key</b> is the name of the key that is defined (like Up,
     Down, Menu etc.), and <b>code</b> is a character string that this remote
     control delivers when the given key is pressed.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="KEY_MACROS"><a class="permalink" href="#KEY_MACROS">KEY
-  MACROS</a></h2>
-<p class="Pp">The file <i>keymacros.conf</i> contains user defined macros that
+<section>
+<h2>KEY MACROS</h2>
+<p>The file <i>keymacros.conf</i> contains user defined macros that
     will be executed whenever the given key is pressed. The format is</p>
-<p class="Pp"><b>macrokey [@plugin] key1 key2 key3...</b></p>
-<p class="Pp">where <b>macrokey</b> is the key that shall initiate execution of
+<p><b>macrokey [@plugin] key1 key2 key3...</b></p>
+<p>where <b>macrokey</b> is the key that shall initiate execution of
     this macro and can be one of <i>Up</i>, <i>Down</i>, <i>Ok</i>, <i>Back</i>,
     <i>Left</i>, <i>Right</i>, <i>Red</i>, <i>Green</i>, <i>Yellow</i>,
     <i>Blue</i>, <i>0</i>...<i>9</i> or <i>User1</i>...<i>User9</i>. The rest of
@@ -670,8 +719,8 @@ There can be any number of actions in a line, including none at all - in which
     used to automatically select the given plugin. <b>plugin</b> is the name of
     the plugin, exactly as given in the -P option when starting VDR. There can
     be only one <b>@plugin</b> per key macro. For instance</p>
-<p class="Pp"><b>User1 @abc Down Down Ok</b></p>
-<p class="Pp">would call the main menu function of the &quot;abc&quot; plugin
+<p><b>User1 @abc Down Down Ok</b></p>
+<p>would call the main menu function of the &quot;abc&quot; plugin
     and execute two &quot;Down&quot; key presses, followed by &quot;Ok&quot;.
   <br/>
   Note that the color keys will only execute their macro function in
@@ -679,53 +728,53 @@ There can be any number of actions in a line, including none at all - in which
     active). The <i>User1</i>...<i>User9</i> keys will always execute their
     macro function. There may be up to 15 keys in such a key sequence.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="FOLDERS"><a class="permalink" href="#FOLDERS">FOLDERS</a></h2>
-<p class="Pp">The file <i>folders.conf</i> contains the definitions of folders
+<section>
+<h2>FOLDERS</h2>
+<p>The file <i>folders.conf</i> contains the definitions of folders
     that can be used in the &quot;Edit timer&quot; menu. Each line contains one
     folder definition. Leading whitespace and everything after and including a
     '#' is ignored. A line ending with '{' defines a sub folder (i.e. a folder
     that contains other folders), and a line consisting of only '}' ends the
     definition of a sub folder.</p>
-<p class="Pp">Example:</p>
-<p class="Pp"></p>
+<p>Example:</p>
+<p></p>
 <pre>Daily {
-<br/>
+
   News
-<br/>
+
   Soaps
-<br/>
+
   }
 Archive {
-<br/>
+
   Movies
-<br/>
+
   Sports
-<br/>
+
   Sci-Fi {
-<br/>
+
     Star Trek
-<br/>
+
     U.F.O.
-<br/>
+
     }
-<br/>
+
   }
 Comedy
 Science
 </pre>
-<p class="Pp">Note that these folder definitions are only used to set the file
+<p>Note that these folder definitions are only used to set the file
     name under which a timer will store its recording. Changing these
     definitions in any way has no effect on existing timers or recordings.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h2>
-<p class="Pp">The file <i>commands.conf</i> contains the definitions of commands
+<section>
+<h2>COMMANDS</h2>
+<p>The file <i>commands.conf</i> contains the definitions of commands
     that can be executed from the <b>vdr</b> main menu's &quot;Commands&quot;
     option. Each line contains one command definition in the following
   format:</p>
-<p class="Pp"><b>title : command</b></p>
-<p class="Pp">where <b>title</b> is the string that will be displayed in the
+<p><b>title : command</b></p>
+<p>where <b>title</b> is the string that will be displayed in the
     &quot;Commands&quot; menu, and <b>command</b> is the actual command string
     that will be executed when this option is selected. The delimiting ':' may
     be surrounded by any number of white space characters. If <b>title</b> ends
@@ -733,141 +782,138 @@ Science
     executing the command. This can be used for commands that might have serious
     results (like deleting files etc) to make sure they are not executed
     inadvertently.</p>
-<p class="Pp">Everything following (and including) a '#' character is considered
+<p>Everything following (and including) a '#' character is considered
     to be comment.</p>
-<p class="Pp">You can have nested layers of command menus by surrounding a
+<p>You can have nested layers of command menus by surrounding a
     sequence of commands with '{'...'}' and giving it a title, as in</p>
-<p class="Pp"></p>
+<p></p>
 <pre>My Commands {
-<br/>
+
   First list {
-<br/>
+
     Do something: some command
-<br/>
+
     Do something else: another command
-<br/>
+
     }
-<br/>
+
   Second list {
-<br/>
+
     Even more: yet another command
-<br/>
+
     So much more: and yet another one
-<br/>
+
     }
-<br/>
+
   }
 </pre>
-<p class="Pp">Command lists can be nested to any depth.</p>
-<p class="Pp">By default the menu entries in the &quot;Commands&quot; menu will
+<p>Command lists can be nested to any depth.</p>
+<p>By default the menu entries in the &quot;Commands&quot; menu will
     be numbered '1'...'9' to make them selectable by pressing the corresponding
     number key. If you want to use your own numbering scheme (maybe to skip
     certain numbers), just precede the <b>title</b>s with the numbers of your
     choice. <b>vdr</b> will suppress its automatic numbering if the first entry
     in <i>commands.conf</i> starts with a digit in the range '1'...'9', followed
     by a blank.</p>
-<p class="Pp">In order to avoid error messages to the console, every command
+<p>In order to avoid error messages to the console, every command
     should have <i>stderr</i> redirected to <i>stdout</i>. Everything the
     command prints to <i>stdout</i> will be displayed in a result window, with
     <b>title</b> as its title.</p>
-<p class="Pp">Examples:</p>
-<p class="Pp"></p>
+<p>Examples:</p>
+<p></p>
 <pre>Check for new mail?: /usr/local/bin/checkmail 2&gt;&amp;1
 CPU status: /usr/local/bin/cpustatus 2&gt;&amp;1
 Disk space: df -h | grep '/video' | awk '{ print 100 - $5 &quot;% free&quot;; }'
 Calendar: date;echo;cal
 </pre>
-<p class="Pp">Note that the commands 'checkmail' and 'cpustatus' are only
+<p>Note that the commands 'checkmail' and 'cpustatus' are only
     <b>examples</b>! Don't send emails to the author asking where to find these
     ;-)
   <br/>
   The '?' at the end of the &quot;Check for new mail?&quot; entry will prompt
     the user whether this command shall really be executed.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="RECORDING_COMMANDS"><a class="permalink" href="#RECORDING_COMMANDS">RECORDING
-  COMMANDS</a></h2>
-<p class="Pp">The file <i>reccmds.conf</i> can be used to define commands that
+<section>
+<h2>RECORDING COMMANDS</h2>
+<p>The file <i>reccmds.conf</i> can be used to define commands that
     can be applied to the currently highlighted recording in the
     &quot;Recordings&quot; menu. The syntax is exactly the same as described for
     the file <i>commands.conf</i>. When executing a command, the directory name
     of the recording will be appended to the command string, separated by a
     blank and enclosed in single quotes.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="SVDRP_HOSTS"><a class="permalink" href="#SVDRP_HOSTS">SVDRP
-  HOSTS</a></h2>
-<p class="Pp">The file <i>svdrphosts.conf</i> contains the IP numbers of all
+<section>
+<h2>SVDRP HOSTS</h2>
+<p>The file <i>svdrphosts.conf</i> contains the IP numbers of all
     hosts that are allowed to access the SVDRP port. Each line contains one IP
     number in the format</p>
-<p class="Pp"><b>IP-Address[/Netmask]</b></p>
-<p class="Pp">where <b>IP-Address</b> is the address of a host or a network in
+<p><b>IP-Address[/Netmask]</b></p>
+<p>where <b>IP-Address</b> is the address of a host or a network in
     the usual dot separated notation (as in 192.168.100.1). If the optional
     <b>Netmask</b> is given only the given number of bits of <b>IP-Address</b>
     are taken into account. This allows you to grant SVDRP access to all hosts
     of an entire network. <b>Netmask</b> can be any integer from 1 to 32. The
     special value of 0 is only accepted if the <b>IP-Address</b> is 0.0.0.0,
     because this will give access to any host (<b>USE THIS WITH CARE!</b>).</p>
-<p class="Pp">Everything following (and including) a '#' character is considered
+<p>Everything following (and including) a '#' character is considered
     to be comment.</p>
-<p class="Pp">Examples:</p>
-<p class="Pp"></p>
+<p>Examples:</p>
+<p></p>
 <pre>127.0.0.1        # always accept localhost
 192.168.100.0/24 # any host on the local net
 204.152.189.113  # a specific host
 0.0.0.0/0        # any host on any net (<b>USE WITH CARE!</b>)
 </pre>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="SETUP"><a class="permalink" href="#SETUP">SETUP</a></h2>
-<p class="Pp">The file <i>setup.conf</i> contains the basic configuration
+<section>
+<h2>SETUP</h2>
+<p>The file <i>setup.conf</i> contains the basic configuration
     options for <b>vdr</b>. Each line contains one option in the format
     &quot;Name = Value&quot;. See the MANUAL file for a description of the
     available options.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="THEMES"><a class="permalink" href="#THEMES">THEMES</a></h2>
-<p class="Pp">The files <i>themes/&lt;skin&gt;-&lt;theme&gt;.theme</i> in the
+<section>
+<h2>THEMES</h2>
+<p>The files <i>themes/&lt;skin&gt;-&lt;theme&gt;.theme</i> in the
     config directory contain the color theme definitions for the various skins.
     In the actual file names <i>&lt;skin&gt;</i> will be replaced by the name if
     the skin this theme belongs to, and <i>&lt;theme&gt;</i> will be the name of
     this theme. Each line in a theme file contains one option in the format
     &quot;Name = Value&quot;. Anything after (and including) a '#' character is
     comment.</p>
-<p class="Pp">The definitions in a theme file are either <b>colors</b> or a
+<p>The definitions in a theme file are either <b>colors</b> or a
     <b>description</b>.
   <br/>
   <b>Colors</b> are in the form</p>
-<p class="Pp"><b>clrTitle = FF123456</b></p>
-<p class="Pp">where the name (clrTitle) is one of the names defined in the
+<p><b>clrTitle = FF123456</b></p>
+<p>where the name (clrTitle) is one of the names defined in the
     source code of the <b>skin</b> that uses this theme, through the
     <b>THEME_CLR()</b> macro. The value (FF123456) is an eight digit hex number
     that consist of four bytes, representing alpha (transparency), red, green
     and blue component of the color. An alpha value of 00 means the color will
     be completely transparent, while FF means it will be opaque. An RGB value of
     000000 results in black, while FFFFFF is white.</p>
-<p class="Pp">A <b>description</b> can be given as</p>
-<p class="Pp"><b>Description = Shades of blue</b></p>
-<p class="Pp">and will be used in the Setup/OSD menu to select a theme for a
+<p>A <b>description</b> can be given as</p>
+<p><b>Description = Shades of blue</b></p>
+<p>and will be used in the Setup/OSD menu to select a theme for a
     given skin. The description should give the user an idea what this theme
     will be like (for instance, in the given example it would use various shades
     of blue), and shouldn't be too long to make sure it fits on the Setup
     screen. The default description always should be given in English. If you
     want, you can provide language specific descriptions as</p>
-<p class="Pp"><b>Description.eng = Shades of blue</b>
+<p><b>Description.eng = Shades of blue</b>
   <br/>
   <b>Description.ger = Blaut&#x00F6;ne</b></p>
-<p class="Pp">where the language code is added to the keyword
+<p>where the language code is added to the keyword
     &quot;Description&quot;, separated by a dot. You can enter as many language
     specific descriptions as you like, but only those that have a corresponding
     locale messages file will be actually used. If a theme file doesn't contain
     a Description, the name of the theme (as given in the theme's file name)
     will be used.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="AUDIO/VIDEO_DATA"><a class="permalink" href="#AUDIO/VIDEO_DATA">AUDIO/VIDEO
-  DATA</a></h2>
-<p class="Pp">The files <i>00001.ts</i>...<i>65535.ts</i> are the actual
+<section>
+<h2>AUDIO/VIDEO DATA</h2>
+<p>The files <i>00001.ts</i>...<i>65535.ts</i> are the actual
     recorded data files. In order to keep the size of an individual file below a
     given limit, a recording may be split into several files. The contents of
     these files is <b>Transport Stream</b> (TS) and contains data packets that
@@ -875,18 +921,18 @@ Calendar: date;echo;cal
     broadcast, with a generated PAT/PMT inserted right before every independent
     frame.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="INDEX"><a class="permalink" href="#INDEX">INDEX</a></h2>
-<p class="Pp">The file <i>index</i> (if present in a recording directory)
+<section>
+<h2>INDEX</h2>
+<p>The file <i>index</i> (if present in a recording directory)
     contains the (binary) index data into each of the the recording files
     <i>00001.ts</i>...<i>65535.ts</i>. It is used during replay to determine the
     current position within the recording, and to implement skipping and fast
     forward/back functions. See the definition of the <b>cIndexFile</b> class
     for details about the actual contents of this file.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="INFO"><a class="permalink" href="#INFO">INFO</a></h2>
-<p class="Pp">The file <i>info</i> (if present in a recording directory)
+<section>
+<h2>INFO</h2>
+<p>The file <i>info</i> (if present in a recording directory)
     contains a description of the recording, derived from the EPG data at
     recording time (if such data was available). The <b>Aux</b> field of the
     corresponding timer (if given) is copied into this file, using the '@' tag.
@@ -895,9 +941,9 @@ Calendar: date;echo;cal
     the lowercase tags ('c' and 'e') will not appear in an <i>info</i> file.
     Lines tagged with '#' are ignored and can be used by external tools to store
     arbitrary information.</p>
-<p class="Pp">In addition to the tags used in the <i>epg.data</i> file, the
+<p>In addition to the tags used in the <i>epg.data</i> file, the
     following tag characters are defined:</p>
-<table class="tbl">
+<table>
   <tr>
     <td><b>F</b></td>
     <td>&lt;frame rate&gt;</td>
@@ -911,52 +957,60 @@ Calendar: date;echo;cal
     <td>&lt;priority&gt;</td>
   </tr>
   <tr>
+    <td><b>O</b></td>
+    <td>&lt;errors&gt;</td>
+  </tr>
+  <tr>
     <td><b>@</b></td>
     <td>&lt;auxiliary data&gt;</td>
   </tr>
 </table>
+<p>The 'O' tag contains the number of errors that occurred during
+    recording. If it is zero, the recording can be safely considered error free.
+    The higher the value, the more damaged the recording is. If this is an
+    edited recording, the number of errors is that of the original
+  recording.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="RESUME"><a class="permalink" href="#RESUME">RESUME</a></h2>
-<p class="Pp">The file <i>resume</i> (if present in a recording directory)
+<section>
+<h2>RESUME</h2>
+<p>The file <i>resume</i> (if present in a recording directory)
     contains the position within the recording where the last replay session
     left off. The file consists of tagged lines that describe the various
     parameters necessary to pick up replay where it left off.</p>
-<p class="Pp">The following tag characters are defined:</p>
-<table class="tbl">
+<p>The following tag characters are defined:</p>
+<table>
   <tr>
     <td><b>I</b></td>
     <td>&lt;offset into the file <i>index</i>&gt;</td>
   </tr>
 </table>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="MARKS"><a class="permalink" href="#MARKS">MARKS</a></h2>
-<p class="Pp">The file <i>marks</i> (if present in a recording directory)
+<section>
+<h2>MARKS</h2>
+<p>The file <i>marks</i> (if present in a recording directory)
     contains the editing marks defined for this recording. Each line contains
     the definition of one mark in the following format:</p>
-<p class="Pp"><b>hh:mm:ss.ff comment</b></p>
-<p class="Pp">where <b>hh:mm:ss.ff</b> is a frame position within the recording,
+<p><b>hh:mm:ss.ff comment</b></p>
+<p>where <b>hh:mm:ss.ff</b> is a frame position within the recording,
     given as &quot;hours, minutes, seconds and (optional) frame number&quot;.
     <b>comment</b> can be any string and may be used to describe this mark. If
     present, <b>comment</b> must be separated from the frame position by at
     least one blank.</p>
-<p class="Pp">The lines in this file need not necessarily appear in the correct
+<p>The lines in this file need not necessarily appear in the correct
     temporal sequence, they will be automatically sorted by time index.</p>
-<p class="Pp">If a frame position doesn't point to an I-frame of the
+<p>If a frame position doesn't point to an I-frame of the
     corresponding recording, it will be shifted towards the next I-frame (either
     up or down, whichever is closer).</p>
-<p class="Pp"><b>CURRENT RESTRICTIONS:</b></p>
-<p class="Pp">-&#x00A0;the comment is currently not used by VDR</p>
+<p><b>CURRENT RESTRICTIONS:</b></p>
+<p>-&#x00A0;the comment is currently not used by VDR</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="SORT_MODE"><a class="permalink" href="#SORT_MODE">SORT
-  MODE</a></h2>
-<p class="Pp">The file <i>.sort</i> (if present in a directory) contains an
+<section>
+<h2>SORT MODE</h2>
+<p>The file <i>.sort</i> (if present in a directory) contains an
     integer number defining the mode by which this directory shall be sorted
     when presented in a menu.</p>
-<p class="Pp">The following values are defined:</p>
-<table class="tbl">
+<p>The following values are defined:</p>
+<table>
   <tr>
     <td><b>0</b></td>
     <td>sort by name</td>
@@ -967,25 +1021,23 @@ Calendar: date;echo;cal
   </tr>
 </table>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="RECORDING_TIMER"><a class="permalink" href="#RECORDING_TIMER">RECORDING
-  TIMER</a></h2>
-<p class="Pp">The file <i>.timer</i> (if present in a recording directory)
+<section>
+<h2>RECORDING TIMER</h2>
+<p>The file <i>.timer</i> (if present in a recording directory)
     contains the full id of the timer that is currently recording into this
     directory. Timer ids are of the form</p>
-<p class="Pp"><b>id@hostname</b></p>
-<p class="Pp">where <b>id</b> is the timer's numerical id on the VDR with the
+<p><b>id@hostname</b></p>
+<p>where <b>id</b> is the timer's numerical id on the VDR with the
     name <b>hostname</b>. This file is created when the timer starts recording,
     and is deleted when it ends.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="EPG_DATA"><a class="permalink" href="#EPG_DATA">EPG
-  DATA</a></h2>
-<p class="Pp">The file <i>epg.data</i> contains the EPG data in an easily
+<section>
+<h2>EPG DATA</h2>
+<p>The file <i>epg.data</i> contains the EPG data in an easily
     parsable format. The first character of each line defines what kind of data
     this line contains.</p>
-<p class="Pp">The following tag characters are defined:</p>
-<table class="tbl">
+<p>The following tag characters are defined:</p>
+<table>
   <tr>
     <td><b>C</b></td>
     <td>&lt;channel id&gt; &lt;channel name&gt;</td>
@@ -1034,15 +1086,15 @@ Calendar: date;echo;cal
     <td><b>c</b></td>
   </tr>
 </table>
-<p class="Pp">Lowercase characters mark the end of a sequence that was started
+<p>Lowercase characters mark the end of a sequence that was started
     by the corresponding uppercase character. The outer frame consists of a
     sequence of one or more <b>C</b>...<b>c</b> (Channel) entries. Inside these
     any number of <b>E</b>...<b>e</b> (Event) entries are allowed. All other
     tags are optional (although every event should at least have a <b>T</b>
     entry).</p>
-<p class="Pp">There may be several <b>X</b> tags, depending on the number of
+<p>There may be several <b>X</b> tags, depending on the number of
     tracks (video, audio etc.) the event provides.</p>
-<table class="tbl">
+<table>
   <tr>
     <td>&lt;channel id&gt; </td>
     <td>is the &quot;channel ID&quot;, made up from the parameters defined in
@@ -1102,7 +1154,8 @@ Calendar: date;echo;cal
   <tr>
     <td>&lt;stream&gt; </td>
     <td>is the stream content (1 = MPEG2 video, 2 = MP2 audio, 3 = subtitles, 4
-      = AC3 audio, 5 = H.264 video, 6 = HEAAC audio)</td>
+      = AC3 audio, 5 = H.264 video, 6 = HEAAC audio, 0x09=H.265 video, 0x19 =
+      AC4 audio)</td>
   </tr>
   <tr>
     <td>&lt;type&gt; </td>
@@ -1128,48 +1181,46 @@ Calendar: date;echo;cal
       <i>epg.data</i> file.</td>
   </tr>
 </table>
-<p class="Pp">This file will be read at program startup in order to restore the
+<p>This file will be read at program startup in order to restore the
     results of previous EPG scans.</p>
-<p class="Pp">Note that the <b>event id</b> that comes from the DVB data stream
+<p>Note that the <b>event id</b> that comes from the DVB data stream
     is actually just 16 bit wide. The internal representation in VDR allows for
     32 bit to be used, so that external tools can generate EPG data that is
     guaranteed not to collide with the ids of existing data.</p>
-<p class="Pp">The <b>auxiliary data</b> can be used for plugin specific purposes
+<p>The <b>auxiliary data</b> can be used for plugin specific purposes
     and has no meaning whatsoever to VDR itself. It will <b>not</b> be written
     into the <i>info</i> file of a recording that is made for such an event.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="CAM_DATA"><a class="permalink" href="#CAM_DATA">CAM
-  DATA</a></h2>
-<p class="Pp">The file <i>cam.data</i> contains information about which CAM in
+<section>
+<h2>CAM DATA</h2>
+<p>The file <i>cam.data</i> contains information about which CAM in
     the system can decrypt a particular channel. Each line in this file contains
     a channel id, followed by one or more (blank separated) numbers, indicating
     the CAMs that have successfully decrypted this channel earlier.</p>
-<p class="Pp">When tuning to an encrypted channel, this information is used to
+<p>When tuning to an encrypted channel, this information is used to
     select the proper CAM for decrypting this channel. This channel/CAM
     relationship is not hardcoded, though. If a given channel can't be decrypted
     with a CAM listed in this file, other CAMs will be tried just as well. The
     main purpose of this file is to speed up channel switching in systems with
     more than one CAM.</p>
-<p class="Pp">This file will be read at program startup and saved when the
+<p>This file will be read at program startup and saved when the
     program ends. If the file is read-only, it will not be overwritten.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="CAM_AUTO_RESPONSE"><a class="permalink" href="#CAM_AUTO_RESPONSE">CAM
-  AUTO RESPONSE</a></h2>
-<p class="Pp">If your CAM keeps popping up annoying messages or you want to make
+<section>
+<h2>CAM AUTO RESPONSE</h2>
+<p>If your CAM keeps popping up annoying messages or you want to make
     sure VDR can record programmes with parental rating without having to enter
     the PIN (in case you can't turn that off in your CAM), you can set up auto
     responses in the file <i>camresponses.conf</i>.</p>
-<p class="Pp">Each line in this file specifies one rule to apply to texts
+<p>Each line in this file specifies one rule to apply to texts
     received from the CAM. If the CAM's menu text matches the text in one of
     these rules, the given action is taken and sent to the CAM as an automatic
     response, without any menu appearing on the screen. The first match
   wins.</p>
-<p class="Pp">The format of these rules is:</p>
-<p class="Pp">nr text action</p>
-<p class="Pp">where</p>
-<table class="tbl">
+<p>The format of these rules is:</p>
+<p>nr text action</p>
+<p>where</p>
+<table>
   <tr>
     <td>nr </td>
     <td>is the number of the CAM this action applies to (0 = all CAMs)</td>
@@ -1184,8 +1235,8 @@ Calendar: date;echo;cal
     <td>is the action to take if the given text is encountered</td>
   </tr>
 </table>
-<p class="Pp">Possible actions are:</p>
-<table class="tbl">
+<p>Possible actions are:</p>
+<table>
   <tr>
     <td>DISCARD </td>
     <td>simply discard the menu (equivalent to pressing 'Back' on the RC)</td>
@@ -1206,20 +1257,19 @@ Calendar: date;echo;cal
       (provided this is an input field).</td>
   </tr>
 </table>
-<p class="Pp">Note that the text given in a rule must match exactly, including
+<p>Note that the text given in a rule must match exactly, including
     any leading or trailing blanks. If in doubt, you can get the exact text from
     the log file. Action keywords are case insensitive.</p>
-<p class="Pp">Everything following (and including) a '#' character is considered
+<p>Everything following (and including) a '#' character is considered
     to be comment.</p>
 </section>
-<section class="Ss">
-<h2 class="Ss" id="COMMANDLINE_OPTIONS"><a class="permalink" href="#COMMANDLINE_OPTIONS">COMMANDLINE
-  OPTIONS</a></h2>
-<p class="Pp">If started without any options, vdr tries to read any files in the
+<section>
+<h2>COMMANDLINE OPTIONS</h2>
+<p>If started without any options, vdr tries to read any files in the
     directory /etc/vdr/conf.d with names that do not begin with a '.' and that
     end with '.conf'. These files are read in alphabetical order. The format of
     these files is</p>
-<p class="Pp"></p>
+<p></p>
 <pre># comment
 [name]
 -a
@@ -1227,7 +1277,7 @@ Calendar: date;echo;cal
 --long
 --longarg=123
 </pre>
-<p class="Pp">Any lines that begin with '#' as the first non-whitespace
+<p>Any lines that begin with '#' as the first non-whitespace
     character are considered comments and are ignored. A command line option
     file consists of one or more sections, indicated by '[name]', where 'name'
     is either the fixed word 'vdr' (if this section contains options for the
@@ -1239,33 +1289,29 @@ Calendar: date;echo;cal
     option).</p>
 </section>
 </section>
-<section class="Sh">
-<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
-  ALSO</a></h1>
-<p class="Pp"><b>vdr</b>(1)</p>
+<section>
+<h1>SEE ALSO</h1>
+<p><b>vdr</b>(1)</p>
 </section>
-<section class="Sh">
-<h1 class="Sh" id="AUTHOR"><a class="permalink" href="#AUTHOR">AUTHOR</a></h1>
-<p class="Pp">Written by Klaus Schmidinger.</p>
+<section>
+<h1>AUTHOR</h1>
+<p>Written by Klaus Schmidinger.</p>
 </section>
-<section class="Sh">
-<h1 class="Sh" id="REPORTING_BUGS"><a class="permalink" href="#REPORTING_BUGS">REPORTING
-  BUGS</a></h1>
-<p class="Pp">Report bugs to &lt;vdr-bugs@tvdr.de&gt;.</p>
+<section>
+<h1>REPORTING BUGS</h1>
+<p>Report bugs to &lt;vdr-bugs@tvdr.de&gt;.</p>
 </section>
-<section class="Sh">
-<h1 class="Sh" id="COPYRIGHT"><a class="permalink" href="#COPYRIGHT">COPYRIGHT</a></h1>
-<p class="Pp">Copyright &#x00A9; 2018 Klaus Schmidinger.</p>
-<p class="Pp">This is free software; see the source for copying conditions.
+<section>
+<h1>COPYRIGHT</h1>
+<p>Copyright &#x00A9; 2021 Klaus Schmidinger.</p>
+<p>This is free software; see the source for copying conditions.
     There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
     PARTICULAR PURPOSE.</p>
 </section>
 </div>
-<table class="foot">
+<table>
   <tr>
-    <td class="foot-date">15 Apr 2018</td>
-    <td class="foot-os">2.4</td>
+    <td>27 Dec 2021</td>
+    <td>2.6</td>
   </tr>
 </table>
-</body>
-</html>
