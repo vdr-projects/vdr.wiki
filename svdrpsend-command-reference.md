@@ -23,10 +23,10 @@
 <section>
 <h1>OPTIONS</h1>
 <dl>
-  <dt id="d"><a href="#d"><b>-d</b> <i>hostname</i></a></dt>
+  <dt><h3><b>-d</b> <i>hostname</i></h3></dt>
   <dd>Accesses the VDR at the specified <i>hostname</i> (default is
     localhost).</dd>
-  <dt id="p"><a href="#p"><b>-p</b> <i>port</i></a></dt>
+  <dt><h3><b>-p</b> <i>port</i></h3></dt>
   <dd>Uses the SVDRP port number <i>port</i> (default is 6419).</dd>
 </dl>
 </section>

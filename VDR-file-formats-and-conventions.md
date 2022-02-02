@@ -49,7 +49,7 @@
 <p>The fields in a channel definition have the following meaning
     (from left to right):</p>
 <dl>
-  <dt id="Name"><a href="#Name"><b>Name</b></a></dt>
+  <dt><h3><b>Name</b></h3></dt>
   <dd>The channel's name (if the name originally contains a ':' character it has
       to be replaced by '|'). Some TV stations provide a way of deriving a
       &quot;short name&quot; from the channel name, which can be used in
@@ -65,12 +65,12 @@
         semicolon, as in</p>
     <p><b>RTL Television,RTL;RTL World:...</b></p>
   </dd>
-  <dt id="Frequency"><a href="#Frequency"><b>Frequency</b></a></dt>
+  <dt><h3><b>Frequency</b></h3></dt>
   <dd>The transponder frequency (as an integer). For DVB-S this value is in MHz.
       For DVB-C and DVB-T it can be given either in MHz, kHz or Hz (the actual
       value given will be multiplied by 1000 until it is larger than
     1000000).</dd>
-  <dt id="Parameters"><a href="#Parameters"><b>Parameters</b></a></dt>
+  <dt><h3><b>Parameters</b></h3></dt>
   <dd>Various parameters, depending on whether this is a DVB-S, DVB-C or DVB-T
       channel. Each parameter consist of a key character, followed by an integer
       number that represents the actual setting of that parameter. The valid key
@@ -82,17 +82,17 @@
       </tr>
       <tr>
         <td><b>C</b></td>
-        <td>Code rate high priority (0, 12, 23, 34, 35, 45, 56, 67, 78, 89,
-          910)</td>
+        <td>Code rate high priority (0, 12, 23, 34, 35, 45, 56, 67, 78, 89, 910,
+          999)</td>
       </tr>
       <tr>
         <td><b>D</b></td>
-        <td>coDe rate low priority (0, 12, 23, 34, 35, 45, 56, 67, 78, 89,
-          910)</td>
+        <td>coDe rate low priority (0, 12, 23, 34, 35, 45, 56, 67, 78, 89, 910,
+          999)</td>
       </tr>
       <tr>
         <td><b>G</b></td>
-        <td>Guard interval (4, 8, 16, 32, 128, 19128, 19256)</td>
+        <td>Guard interval (4, 8, 16, 32, 128, 19128, 19256, 999)</td>
       </tr>
       <tr>
         <td><b>H</b></td>
@@ -100,7 +100,7 @@
       </tr>
       <tr>
         <td><b>I</b></td>
-        <td>Inversion (0, 1)</td>
+        <td>Inversion (0, 1, 999)</td>
       </tr>
       <tr>
         <td><b>L</b></td>
@@ -136,7 +136,7 @@
       </tr>
       <tr>
         <td><b>T</b></td>
-        <td>Transmission mode (1, 2, 4, 8, 16, 32)</td>
+        <td>Transmission mode (1, 2, 4, 8, 16, 32, 999)</td>
       </tr>
       <tr>
         <td><b>V</b></td>
@@ -148,7 +148,7 @@
       </tr>
       <tr>
         <td><b>Y</b></td>
-        <td>hierarchY (0, 1, 2, 4)</td>
+        <td>hierarchY (0, 1, 2, 4, 999)</td>
       </tr>
     </table>
     <p><b>Bandwidth:</b> The bandwidth of the channel in MHz (1712 in
@@ -265,12 +265,12 @@
         The only condition is that the string may not contain colons (':') or
         newline characters.</p>
   </dd>
-  <dt id="Source"><a href="#Source"><b>Source</b></a></dt>
+  <dt><h3><b>Source</b></h3></dt>
   <dd>The signal source of this channel, as defined in the file
       <i>sources.conf</i>.</dd>
-  <dt id="Srate"><a href="#Srate"><b>Srate</b></a></dt>
+  <dt><h3><b>Srate</b></h3></dt>
   <dd>The symbol rate of this channel (DVB-S and DVB-C only).</dd>
-  <dt id="VPID"><a href="#VPID"><b>VPID</b></a></dt>
+  <dt><h3><b>VPID</b></h3></dt>
   <dd>The video PID (set to '0' for radio channels). If this channel uses a
       separate PCR PID, it follows the VPID, separated by a plus sign, as in
     <p><b>...:164+17:...</b></p>
@@ -278,7 +278,7 @@
         follows the pids, separated by an '=' sign, as in</p>
     <p><b>...:164+17=27:...</b></p>
   </dd>
-  <dt id="APID"><a href="#APID"><b>APID</b></a></dt>
+  <dt><h3><b>APID</b></h3></dt>
   <dd>The audio PID (either one number, or several, separated by commas). If
       this channel also carries Dolby Digital sound, the Dolby PIDs follow the
       audio PIDs, separated by a semicolon, as in
@@ -298,7 +298,7 @@
         separating '=' if there is an audio type.</p>
     <p></p>
   </dd>
-  <dt id="TPID"><a href="#TPID"><b>TPID</b></a></dt>
+  <dt><h3><b>TPID</b></h3></dt>
   <dd>The teletext PID. If this channel also carries DVB subtitles, the DVB
       subtitling PIDs follow the teletext PID, separated by a semicolon, as in
     <p><b>...:201;2001,2002:...</b></p>
@@ -308,8 +308,7 @@
     <p><b>...:201;2001=deu,2002=eng:...</b></p>
     <p></p>
   </dd>
-  <dt id="Conditional"><a href="#Conditional"><b>Conditional
-    access</b></a></dt>
+  <dt><h3><b>Conditional access</b></h3></dt>
   <dd>A hexadecimal integer defining how this channel can be accessed:
     <table>
       <tr>
@@ -337,13 +336,13 @@
     <p>The values are in hex because that's the way they are defined
         in the &quot;ETR 162&quot; document. Leading zeros may be omitted.</p>
   </dd>
-  <dt id="SID"><a href="#SID"><b>SID</b></a></dt>
+  <dt><h3><b>SID</b></h3></dt>
   <dd>The Service ID of this channel.</dd>
-  <dt id="NID"><a href="#NID"><b>NID</b></a></dt>
+  <dt><h3><b>NID</b></h3></dt>
   <dd>The Network ID of this channel.</dd>
-  <dt id="TID"><a href="#TID"><b>TID</b></a></dt>
+  <dt><h3><b>TID</b></h3></dt>
   <dd>The Transport stream ID of this channel.</dd>
-  <dt id="RID"><a href="#RID"><b>RID</b></a></dt>
+  <dt><h3><b>RID</b></h3></dt>
   <dd>The Radio ID of this channel (typically 0, may be used to distinguish
       channels where NID, TID and SID are all equal).</dd>
 </dl>
@@ -375,7 +374,7 @@
 <p>The fields in a timer definition have the following meaning (from
     left to right):</p>
 <dl>
-  <dt id="Flags"><a href="#Flags"><b>Flags</b></a></dt>
+  <dt><h3><b>Flags</b></h3></dt>
   <dd>The individual bits in this field have the following meaning:
     <table>
       <tr>
@@ -406,7 +405,7 @@
     </table>
     <p>All other bits are reserved for future use.</p>
   </dd>
-  <dt id="Channel"><a href="#Channel"><b>Channel</b></a></dt>
+  <dt><h3><b>Channel</b></h3></dt>
   <dd>The channel to record from. This is either the channel number as shown in
       the on-screen menus, or a complete channel ID. When reading
       <i>timers.conf</i> any channel numbers will be mapped to the respective
@@ -415,7 +414,7 @@
       creation of timers when manually editing <i>timers.conf</i>. Also, when
       timers are listed via SVDRP commands, the channels are given as
     numbers.</dd>
-  <dt id="Day"><a href="#Day"><b>Day</b></a></dt>
+  <dt><h3><b>Day</b></h3></dt>
   <dd>The day when this timer shall record.
     <p>If this is a `single-shot' timer, this is the date on which
         this timer shall record, given in ISO notation (<b>YYYY-MM-DD</b>), as
@@ -452,14 +451,14 @@
         <b>first day</b> date given need not be that of a day when the timer
         would actually hit.</p>
   </dd>
-  <dt id="Start"><a href="#Start"><b>Start</b></a></dt>
+  <dt><h3><b>Start</b></h3></dt>
   <dd>A four digit integer defining when this timer shall <b>start</b>
       recording. The format is <b>hhmm</b>, so <b>1430</b> would mean &quot;half
       past two&quot; in the afternoon.</dd>
-  <dt id="Stop"><a href="#Stop"><b>Stop</b></a></dt>
+  <dt><h3><b>Stop</b></h3></dt>
   <dd>A four digit integer defining when this timer shall <b>stop</b> recording.
       The format is the same as for the <b>start</b> time.</dd>
-  <dt id="Priority"><a href="#Priority"><b>Priority</b></a></dt>
+  <dt><h3><b>Priority</b></h3></dt>
   <dd>An integer in the range <b>0...99</b>, defining the <b>priority</b> of
       this timer and of recordings created by this timer. <b>0</b> represents
       the lowest value, <b>99</b> the highest. The priority is used to decide
@@ -475,7 +474,7 @@
         with a higher priority will interrupt the timer with the lowest priority
         in order to start recording.</p>
   </dd>
-  <dt id="Lifetime"><a href="#Lifetime"><b>Lifetime</b></a></dt>
+  <dt><h3><b>Lifetime</b></h3></dt>
   <dd>The <b>guaranteed lifetime</b> (in days) of a recording created by this
       timer. <b>0</b> means that this recording may be automatically deleted at
       any time by a new recording with higher priority. <b>99</b> means that
@@ -483,7 +482,7 @@
       range <b>1...98</b> means that this recording may not be automatically
       deleted in favour of a new recording, until the given number of days since
       the <b>start</b> time of the recording has passed by.</dd>
-  <dt id="File"><a href="#File"><b>File</b></a></dt>
+  <dt><h3><b>File</b></h3></dt>
   <dd>The <b>file name</b> this timer will give to a recording. If the name
       contains any ':' characters, these have to be replaced by '|'. If the name
       shall contain subdirectories, these have to be delimited by '~' (since the
@@ -541,8 +540,7 @@
       </tr>
     </table>
   </dd>
-  <dt id="Auxiliary"><a href="#Auxiliary"><b>Auxiliary
-    data</b></a></dt>
+  <dt><h3><b>Auxiliary data</b></h3></dt>
   <dd>An arbitrary string that can be used by external applications to store any
       kind of data related to this timer. The string must not contain any
       newline characters. If this field is not empty, its contents will be
