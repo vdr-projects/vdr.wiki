@@ -13,12 +13,12 @@ displays the result. A list of available commands can be shown by
 sending the HELP command.</p>
 <h1>OPTIONS</h1>
 <dl>
-<dt><strong>-d</strong> <em>hostname</em></dt>
+<dt><h3><strong>-d</strong> <em>hostname</em></h3></dt>
 <dd>
 <p>Accesses the VDR at the specified <em>hostname</em> (default is
 localhost).</p>
 </dd>
-<dt><strong>-p</strong> <em>port</em></dt>
+<dt><h3><strong>-p</strong> <em>port</em></h3></dt>
 <dd>
 <p>Uses the SVDRP port number <em>port</em> (default is 6419).</p>
 </dd>

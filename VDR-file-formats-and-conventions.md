@@ -43,7 +43,7 @@ the channel's number in OSD menus and the <em>timers.conf</em> file.</p>
 <p>The fields in a channel definition have the following meaning (from
 left to right):</p>
 <dl>
-<dt><strong>Name</strong></dt>
+<dt><h3><strong>Name</strong></h3></dt>
 <dd>
 <p>The channel's name (if the name originally contains a ':' character
 it has to be replaced by '|'). Some TV stations provide a way of
@@ -61,14 +61,14 @@ delimiting comma is always the rightmost one.</p>
 to the channel name, separated by a semicolon, as in</p>
 <p><strong>RTL Television,RTL;RTL World:...</strong></p>
 <dl>
-<dt><strong>Frequency</strong></dt>
+<dt><h3><strong>Frequency</strong></h3></dt>
 <dd>
 <p>The transponder frequency (as an integer). For DVB-S this value is in
 MHz. For DVB-C and DVB-T it can be given either in MHz, kHz or Hz (the
 actual value given will be multiplied by 1000 until it is larger than
 1000000).</p>
 </dd>
-<dt><strong>Parameters</strong></dt>
+<dt><h3><strong>Parameters</strong></h3></dt>
 <dd>
 <p>Various parameters, depending on whether this is a DVB-S, DVB-C or
 DVB-T channel. Each parameter consist of a key character, followed by an
@@ -274,16 +274,16 @@ necessarily the "character/number" format listed above). The only
 condition is that the string may not contain colons (':') or newline
 characters.</p>
 <dl>
-<dt><strong>Source</strong></dt>
+<dt><h3><strong>Source</strong></h3></dt>
 <dd>
 <p>The signal source of this channel, as defined in the file
 <em>sources.conf</em>.</p>
 </dd>
-<dt><strong>Srate</strong></dt>
+<dt><h3><strong>Srate</strong></h3></dt>
 <dd>
 <p>The symbol rate of this channel (DVB-S and DVB-C only).</p>
 </dd>
-<dt><strong>VPID</strong></dt>
+<dt><h3><strong>VPID</strong></h3></dt>
 <dd>
 <p>The video PID (set to '0' for radio channels). If this channel uses a
 separate PCR PID, it follows the VPID, separated by a plus sign, as
@@ -295,7 +295,7 @@ in</p>
 pids, separated by an '=' sign, as in</p>
 <p><strong>...:164+17=27:...</strong></p>
 <dl>
-<dt><strong>APID</strong></dt>
+<dt><h3><strong>APID</strong></h3></dt>
 <dd>
 <p>The audio PID (either one number, or several, separated by commas).
 If this channel also carries Dolby Digital sound, the Dolby PIDs follow
@@ -316,7 +316,7 @@ delimited by a '+' sign, as in</p>
 <p>Note that if there is no language code, there still is the separating
 '=' if there is an audio type.</p>
 <dl>
-<dt><strong>TPID</strong></dt>
+<dt><h3><strong>TPID</strong></h3></dt>
 <dd>
 <p>The teletext PID. If this channel also carries DVB subtitles, the DVB
 subtitling PIDs follow the teletext PID, separated by a semicolon, as
@@ -329,7 +329,7 @@ language codes for these can be appended to the individual subtitling
 PID, separated by an '=' sign, as in</p>
 <p><strong>...:201;2001=deu,2002=eng:...</strong></p>
 <dl>
-<dt><strong>Conditional access</strong></dt>
+<dt><h3><strong>Conditional access</strong></h3></dt>
 <dd>
 <p>A hexadecimal integer defining how this channel can be accessed:</p>
 </dd>
@@ -364,19 +364,19 @@ system id broadcast, they will be separated by commas, as in</p>
 <p>The values are in hex because that's the way they are defined in the
 "ETR 162" document. Leading zeros may be omitted.</p>
 <dl>
-<dt><strong>SID</strong></dt>
+<dt><h3><strong>SID</strong></h3></dt>
 <dd>
 <p>The Service ID of this channel.</p>
 </dd>
-<dt><strong>NID</strong></dt>
+<dt><h3><strong>NID</strong></h3></dt>
 <dd>
 <p>The Network ID of this channel.</p>
 </dd>
-<dt><strong>TID</strong></dt>
+<dt><h3><strong>TID</strong></h3></dt>
 <dd>
 <p>The Transport stream ID of this channel.</p>
 </dd>
-<dt><strong>RID</strong></dt>
+<dt><h3><strong>RID</strong></h3></dt>
 <dd>
 <p>The Radio ID of this channel (typically 0, may be used to distinguish
 channels where NID, TID and SID are all equal).</p>
@@ -409,7 +409,7 @@ characters. Example:</p>
 <p>The fields in a timer definition have the following meaning (from
 left to right):</p>
 <dl>
-<dt><strong>Flags</strong></dt>
+<dt><h3><strong>Flags</strong></h3></dt>
 <dd>
 <p>The individual bits in this field have the following meaning:</p>
 </dd>
@@ -448,7 +448,7 @@ in donerecs.data</td>
 </table>
 <p>All other bits are reserved for future use.</p>
 <dl>
-<dt><strong>Channel</strong></dt>
+<dt><h3><strong>Channel</strong></h3></dt>
 <dd>
 <p>The channel to record from. This is either the channel number as
 shown in the on-screen menus, or a complete channel ID. When reading
@@ -459,7 +459,7 @@ allow easier creation of timers when manually editing
 <em>timers.conf</em>. Also, when timers are listed via SVDRP commands,
 the channels are given as numbers.</p>
 </dd>
-<dt><strong>Day</strong></dt>
+<dt><h3><strong>Day</strong></h3></dt>
 <dd>
 <p>The day when this timer shall record.</p>
 </dd>
@@ -498,20 +498,20 @@ timer on Wednesday, which actually starts "Monday next week". The
 <strong>first day</strong> date given need not be that of a day when the
 timer would actually hit.</p>
 <dl>
-<dt><strong>Start</strong></dt>
+<dt><h3><strong>Start</strong></h3></dt>
 <dd>
 <p>A four digit integer defining when this timer shall
 <strong>start</strong> recording. The format is <strong>hhmm</strong>,
 so <strong>1430</strong> would mean "half past two" in the
 afternoon.</p>
 </dd>
-<dt><strong>Stop</strong></dt>
+<dt><h3><strong>Stop</strong></h3></dt>
 <dd>
 <p>A four digit integer defining when this timer shall
 <strong>stop</strong> recording. The format is the same as for the
 <strong>start</strong> time.</p>
 </dd>
-<dt><strong>Priority</strong></dt>
+<dt><h3><strong>Priority</strong></h3></dt>
 <dd>
 <p>An integer in the range <strong>0...99</strong>, defining the
 <strong>priority</strong> of this timer and of recordings created by
@@ -531,7 +531,7 @@ exceeded its guaranteed <strong>lifetime</strong>) will be removed.</p>
 higher priority will interrupt the timer with the lowest priority in
 order to start recording.</p>
 <dl>
-<dt><strong>Lifetime</strong></dt>
+<dt><h3><strong>Lifetime</strong></h3></dt>
 <dd>
 <p>The <strong>guaranteed lifetime</strong> (in days) of a recording
 created by this timer. <strong>0</strong> means that this recording may
@@ -542,7 +542,7 @@ means that this recording may not be automatically deleted in favour of
 a new recording, until the given number of days since the
 <strong>start</strong> time of the recording has passed by.</p>
 </dd>
-<dt><strong>File</strong></dt>
+<dt><h3><strong>File</strong></h3></dt>
 <dd>
 <p>The <strong>file name</strong> this timer will give to a recording.
 If the name contains any ':' characters, these have to be replaced by
@@ -612,7 +612,7 @@ completeness)</td>
 </tbody>
 </table>
 <dl>
-<dt><strong>Auxiliary data</strong></dt>
+<dt><h3><strong>Auxiliary data</strong></h3></dt>
 <dd>
 <p>An arbitrary string that can be used by external applications to
 store any kind of data related to this timer. The string must not
