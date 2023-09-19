@@ -14,7 +14,7 @@ All wiki pages (except for this one) are auto generated from VDR source files an
 
 ## Sources
 
-(1) [MANUAL](git.tvdr.de/?p=vdr.git;a=blob;f=MANUAL)
-(2) [vdr.1](git.tvdr.de/?p=vdr.git;a=blob;f=vdr.1)
-(3) [vdr.5](git.tvdr.de/?p=vdr.git;a=blob;f=vdr.5)
-(4) [svdrpsend.1](git.tvdr.de/?p=vdr.git;a=blob;f=svdrpsend.1)
+ (1) [MANUAL](http://git.tvdr.de/?p=vdr.git;a=blob;f=MANUAL)
+ (2) [vdr.1](http://git.tvdr.de/?p=vdr.git;a=blob;f=vdr.1)
+ (3) [vdr.5](http://git.tvdr.de/?p=vdr.git;a=blob;f=vdr.5)
+ (4) [svdrpsend.1](http://git.tvdr.de/?p=vdr.git;a=blob;f=svdrpsend.1)
