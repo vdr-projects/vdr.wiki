@@ -167,7 +167,7 @@ Exit vdr (SVDRP). You can also hit Ctrl-D to exit.
 
 Answers are in the format:
 
-    &lt;reply code&gt;&lt;-|space&gt;&lt;text&gt;\n
+    <reply code><-|space><text>\n
 
 In the last line returned as an answer to a command, the "-" will be replaced by a space character.
 
