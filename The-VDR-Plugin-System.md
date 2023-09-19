@@ -1,4 +1,6 @@
-<div class="center">
+
+
+<div>
 <h1>The VDR Plugin System</h1>
 
 <b>Version 2.6</b>
@@ -76,11 +78,11 @@ structures and allows it to hook itself into specific areas to perform special a
 </ul>
 </ul>
 
-<hr><h1 class="center"><a name="Part I - The External Interface">Part I - The External Interface</a></h1>
+<hr><h1><a name="Part I - The External Interface">Part I - The External Interface</a></h1>
 
 <hr><h2><a name="Quick start">Quick start</a></h2>
 
-<div class="blurb">Can't wait, can't wait!</div><p>
+<div>Can't wait, can't wait!</div><p>
 
 Actually you should read this entire document before starting to work with VDR plugins,
 but you probably want to see something happening right away <tt>;-)</tt>
@@ -102,7 +104,7 @@ this document and eventually write your own VDR plugin.
 
 <hr><h2><a name="The name of the plugin">The name of the plugin</a></h2>
 
-<div class="blurb">Give me some I.D.!</div><p>
+<div>Give me some I.D.!</div><p>
 
 One of the first things to consider when writing a VDR plugin is giving the thing
 a proper name. This name will be used in the VDR command line in order to load
@@ -117,7 +119,7 @@ No other characters should be used here.
 <p>
 A plugin can access its name through the (non virtual) member function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char *Name(void);
 </pre></td></tr></table><p>
 
@@ -126,13 +128,13 @@ next chapter.
 
 <hr><h2><a name="The plugin directory structure">The plugin directory structure</a></h2>
 
-<div class="blurb">Where is everybody?</div><p>
+<div>Where is everybody?</div><p>
 
 By default plugins are located in a directory named <tt>PLUGINS</tt> below the
 VDR source directory. Inside this directory the following subdirectory structure
 is used:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 VDR/PLUGINS/src
 VDR/PLUGINS/src/hello
 VDR/PLUGINS/lib
@@ -188,7 +190,7 @@ To use the <tt>plugins</tt> and <tt>clean-plugins</tt> targets from the VDR <tt>
 you need to unpack such an archive into the <tt>VDR/PLUGINS/src</tt> directory and
 create a symbolic link with the basic plugin name, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 ln -s hello-0.0.1 hello
 </pre></td></tr></table><p>
 
@@ -210,7 +212,7 @@ additional libraries <tt>foo</tt> and <tt>bar</tt>, the  names would be
 
 <hr><h2><a name="Initializing a new plugin directory">Initializing a new plugin directory</a></h2>
 
-<div class="blurb">A room with a view</div><p>
+<div>A room with a view</div><p>
 
 Call the Perl script <tt>newplugin</tt> from the VDR source directory to create
 a new plugin directory with a <tt>Makefile</tt> and a main source file implementing
@@ -229,7 +231,7 @@ necessary. Don't forget to adapt the <tt>Makefile</tt> appropriately.
 
 <hr><h2><a name="The actual implementation">The actual implementation</a></h2>
 
-<div class="blurb">Use the source, Luke!</div><p>
+<div>Use the source, Luke!</div><p>
 
 A newly initialized plugin doesn't really do very much yet.
 If you <a href="#Loading plugins into VDR">load it into VDR</a> you will find a new
@@ -252,7 +254,7 @@ If your plugin shall not be accessible through VDR's main menu, simply remove
 <p>
 At the end of the plugin's source file you will find a line that looks like this:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 VDRPLUGINCREATOR(cPluginHello);
 </pre></td></tr></table><p>
 
@@ -265,7 +267,7 @@ source directory and adjust the <tt>Makefile</tt> accordingly.
 Header files usually contain preprocessor statements that prevent the same
 file (or rather its contents, to be precise) from being included more than once, like
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #ifndef __I18N_H
 #define __I18N_H
 
@@ -296,11 +298,11 @@ and two replacing the dot).
 
 <hr><h2><a name="Construction and Destruction">Construction and Destruction</a></h2>
 
-<div class="blurb">What goes up, must come down...</div><p>
+<div>What goes up, must come down...</div><p>
 
 The constructor and destructor of a plugin are defined as
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cPlugin(void);
 virtual ~cPlugin();
 </pre></td></tr></table><p>
@@ -325,13 +327,13 @@ initialized (and deleted), you don't need to implement either of these functions
 
 <hr><h2><a name="Version number">Version number</a></h2>
 
-<div class="blurb">Which incarnation is this?</div><p>
+<div>Which incarnation is this?</div><p>
 
 Every plugin must have a version number of its own, which does not necessarily
 have to be in any way related to the VDR version number.
 VDR requests a plugin's version number through a call to the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual const char *Version(void) = 0;
 </pre></td></tr></table><p>
 
@@ -342,7 +344,7 @@ information, like for instance "0.0.1pre2" or the like. The string should only
 be as long as really necessary, and shall not contain the plugin's name itself.
 Here's an example:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 static const char *VERSION = "0.0.1";
 
 const char *cPluginHello::Version(void)
@@ -371,17 +373,17 @@ would be acceptable.
 
 <hr><h2><a name="Description">Description</a></h2>
 
-<div class="blurb">What is it that you do?</div><p>
+<div>What is it that you do?</div><p>
 
 In order to tell the user what exactly a plugin does, it must implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual const char *Description(void) = 0;
 </pre></td></tr></table><p>
 
 which returns a short, one line description of the plugin's purpose:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 static const char *DESCRIPTION = "A friendly greeting";
 
 virtual const char *Description(void)
@@ -395,13 +397,13 @@ to be <a href="#Internationalization">internationalized</a>.
 
 <hr><h2><a name="Command line arguments">Command line arguments</a></h2>
 
-<div class="blurb">Taking orders</div><p>
+<div>Taking orders</div><p>
 
 A VDR plugin can have command line arguments just like any normal program.
 If a plugin wants to react on command line arguments, it needs to implement
 the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool ProcessArgs(int argc, char *argv[]);
 </pre></td></tr></table><p>
 
@@ -418,7 +420,7 @@ these arguments. As with any normal C program, the strings pointed to by <tt>arg
 will survive the entire lifetime of the plugin, so it is safe to store pointers to
 these values inside the plugin. Here's an example:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 bool cPluginHello::ProcessArgs(int argc, char *argv[])
 {
   // Implement command line argument processing here if applicable.
@@ -449,11 +451,11 @@ to exit.
 
 <hr><h2><a name="Command line help">Command line help</a></h2>
 
-<div class="blurb">Tell me about it...</div><p>
+<div>Tell me about it...</div><p>
 
 If a plugin accepts command line options, it should implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual const char *CommandLineHelp(void);
 </pre></td></tr></table><p>
 
@@ -461,7 +463,7 @@ which will be called if the user enters the <b><tt>-h</tt></b> option when start
 The returned string should contain the command line help for this plugin, formatted
 in the same way as done by VDR itself:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char *cPluginHello::CommandLineHelp(void)
 {
   // Return a string that describes all known command line options.
@@ -478,13 +480,13 @@ be shorter than 80 characters.
 
 <hr><h2><a name="Getting started">Getting started</a></h2>
 
-<div class="blurb">Let's get ready to rumble!</div><p>
+<div>Let's get ready to rumble!</div><p>
 
 If a plugin implements a function that runs in the background (presumably in a
 thread of its own), or wants to make use of <a href="#Internationalization">internationalization</a>,
 it needs to implement one of the functions
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool Initialize(void);
 virtual bool Start(void);
 </pre></td></tr></table><p>
@@ -516,11 +518,11 @@ texts, it doesn't need to implement either of these functions.
 
 <hr><h2><a name="Shutting down">Shutting down</a></h2>
 
-<div class="blurb">Stop it, right there!</div><p>
+<div>Stop it, right there!</div><p>
 
 If a plugin performs any background tasks, it shall implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual void Stop(void);
 </pre></td></tr></table><p>
 
@@ -533,7 +535,7 @@ as the <a href="#Getting started"><tt>Start()</tt></a> functions were called.
 
 <hr><h2><a name="Logging">Logging</a></h2>
 
-<div class="blurb">Traces in the sand...</div><p>
+<div>Traces in the sand...</div><p>
 
 <p>
 If the plugin should print log messages, you can use <tt>dsyslog()</tt>, <tt>isyslog()</tt> or <tt>esyslog()</tt>.<br>
@@ -545,7 +547,7 @@ If the plugin should print log messages, you can use <tt>dsyslog()</tt>, <tt>isy
 The output of this log is the syslog of the system vdr is running on.
 The log message can be formatted like <tt>printf()</tt>, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 esyslog("pluginname: error #%d has occurred", ErrorNumber);
 </pre></td></tr></table><p>
 
@@ -579,12 +581,12 @@ of a program, and they may not be able to read them if they are in an exotic lan
 
 <hr><h2><a name="Main menu entry">Main menu entry</a></h2>
 
-<div class="blurb">Today's special is...</div><p>
+<div>Today's special is...</div><p>
 
 If the plugin implements a feature that the user shall be able to access
 from VDR's main menu, it needs to implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual const char *MainMenuEntry(void);
 </pre></td></tr></table><p>
 
@@ -592,7 +594,7 @@ The default implementation returns a <tt>NULL</tt> pointer, which means that
 this plugin will not have an item in the main menu. Here's an example of a
 plugin that will have a main menu item:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 static const char *MAINMENUENTRY = "Hello";
 
 const char *cPluginHello::MainMenuEntry(void)
@@ -607,11 +609,11 @@ in the call to VDR.
 
 <hr><h2><a name="User interaction">User interaction</a></h2>
 
-<div class="blurb">It's showtime!</div><p>
+<div>It's showtime!</div><p>
 
 If the user selects the main menu entry of a plugin, VDR calls the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual cOsdObject *MainMenuAction(void);
 </pre></td></tr></table><p>
 
@@ -640,12 +642,12 @@ the plugin should launch a separate thread to do this.
 
 <hr><h2><a name="Housekeeping">Housekeeping</a></h2>
 
-<div class="blurb">Chores, chores...</div><p>
+<div>Chores, chores...</div><p>
 
 From time to time a plugin may want to do some regular tasks, like cleaning
 up some files or other things. In order to do this it can implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual void Housekeeping(void);
 </pre></td></tr></table><p>
 
@@ -665,7 +667,7 @@ the plugin should launch a separate thread to do this.
 
 <hr><h2><a name="Main thread hook">Main thread hook</a></h2>
 
-<div class="blurb">Pushing in...</div><p>
+<div>Pushing in...</div><p>
 
 Normally a plugin only reacts on user input if directly called through its
 <a href="#Main menu entry">main menu entry</a>, or performs some background
@@ -673,7 +675,7 @@ activity in a separate thread. However, sometimes a plugin may need to do
 something in the context of the main program thread, without being explicitly
 called up by the user. In such a case it can implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual void MainThreadHook(void);
 </pre></td></tr></table><p>
 
@@ -686,19 +688,19 @@ interface performance will become sluggish!</b>
 
 <hr><h2><a name="Activity">Activity</a></h2>
 
-<div class="blurb">Now is not a good time!</div><p>
+<div>Now is not a good time!</div><p>
 
 If a plugin is running a background task that should be finished before shutting
 down the system, it can implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual cString Active(void);
 </pre></td></tr></table><p>
 
 which shall return an empty string if it is ok to shut down, and a proper message
 if not:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cString cDoSomethingPlugin::Active(void)
 {
   if (busy)
@@ -722,13 +724,13 @@ further plugins will be queried and no shutdown will be done.
 
 <hr><h2><a name="Wakeup">Wakeup</a></h2>
 
-<div class="blurb">Wake me up before you go-go</div><p>
+<div>Wake me up before you go-go</div><p>
 
 If a plugin wants to schedule activity for a later time, or wants to perform
 periodic activity at a certain time at night, and if VDR shall wake up from
 shutdown at that time, the plugin can implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual time_t WakeupTime(void);
 </pre></td></tr></table><p>
 
@@ -737,7 +739,7 @@ is planned. VDR will pass the most recent wakeup time of all plugins, or the nex
 timer time, whichever comes first, to the shutdown script. The following sample
 will wake up VDR every night at 1:00:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 time_t MyPlugin::WakeupTime(void)
 {
   time_t Now = time(NULL);
@@ -755,12 +757,12 @@ the future, the time will be ignored.
 
 <hr><h2><a name="Setup parameters">Setup parameters</a></h2>
 
-<div class="blurb">Remember me...</div><p>
+<div>Remember me...</div><p>
 
 If a plugin requires its own setup parameters, it needs to implement the following
 functions to handle these parameters:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual cMenuSetupPage *SetupMenu(void);
 virtual bool SetupParse(const char *Name, const char *Value);
 </pre></td></tr></table><p>
@@ -775,7 +777,7 @@ an error. If <i>false</i> is returned, an error message will be written to
 the log file (and program execution will continue).
 A possible implementation of <tt>SetupParse()</tt> could look like this:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 bool cPluginHello::SetupParse(const char *Name, const char *Value)
 {
   // Parse your own setup parameters and store their values.
@@ -801,7 +803,7 @@ plugins need not worry about this.
 <p>
 To store its values in the global setup, a plugin has to call the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 void SetupStore(const char *Name, <i>type</i> Value);
 </pre></td></tr></table><p>
 
@@ -828,13 +830,13 @@ parameters to the user.
 
 <hr><h2><a name="The Setup menu">The Setup menu</a></h2>
 
-<div class="blurb">Have it your way!</div><p>
+<div>Have it your way!</div><p>
 
 To implement a <i>Setup</i> menu, a plugin needs to derive a class from
 <tt>cMenuSetupPage</tt> and implement its constructor and the pure virtual
 <tt>Store()</tt> member function:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 int GreetingTime = 3;
 int UseAlternateGreeting = false;
 
@@ -852,7 +854,7 @@ cMenuSetupHello::cMenuSetupHello(void)
 {
   newGreetingTime = GreetingTime;
   newUseAlternateGreeting = UseAlternateGreeting;
-  Add(new cMenuEdittItem( tr("Greeting time (s)"),      &amp;newGreetingTime));
+  Add(new cMenuEditIntItem( tr("Greeting time (s)"),      &amp;newGreetingTime));
   Add(new cMenuEditBoolItem(tr("Use alternate greeting"), &amp;newUseAlternateGreeting));
 }
 
@@ -886,7 +888,7 @@ your setup parameters and use that one to copy all parameters with one single st
 
 <hr><h2><a name="Additional files">Additional files</a></h2>
 
-<div class="blurb">I want my own stuff!</div><p>
+<div>I want my own stuff!</div><p>
 
 There may be situations where a plugin requires files of its own. While the plugin is
 free to store such files anywhere it sees fit, it might be a good idea to put them in a common
@@ -904,7 +906,7 @@ original values that are stored elsewhere.
 <p>
 Therefore VDR provides the functions
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char *ConfigDirectory(const char *PluginName = NULL);
 const char *CacheDirectory(const char *PluginName = NULL);
 const char *ResourceDirectory(const char *PluginName = NULL);
@@ -930,7 +932,7 @@ these in a subdirectory of its own, named after the plugin. To easily get such a
 the functions can be given an additional string that will be appended to the returned
 directory name, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char *MyConfigDir = ConfigDirectory(Name());
 </pre></td></tr></table><p>
 
@@ -946,19 +948,19 @@ The <tt>ConfigDirectory()</tt>, <tt>CacheDirectory()</tt> and <tt>ResourceDirect
 functions are static member functions of the <tt>cPlugin</tt> class. This allows them to be
 called even from outside any member function of the derived plugin class, by writing
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char *MyConfigDir = cPlugin::ConfigDirectory();
 </pre></td></tr></table><p>
 
 <hr><h2><a name="Internationalization">Internationalization</a></h2>
 
-<div class="blurb">Welcome to Babylon!</div><p>
+<div>Welcome to Babylon!</div><p>
 
 If a plugin displays texts to the user, it should prepare for internationalization
 of these texts. All that is necessary for this is to mark every text that is
 presented to the user as translatable, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char *s = tr("Hello world!");
 </pre></td></tr></table><p>
 
@@ -973,7 +975,7 @@ Sometimes texts are stored in an array, in which case they need to be marked
 differently, using the trNOOP() macro. The actual translation is then done
 when such a text is used, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char *Texts = {
   trNOOP("First text"),
   trNOOP("Second text"),
@@ -998,7 +1000,7 @@ handling individual characters these functions may come in handy.
 
 <hr><h2><a name="Custom services">Custom services</a></h2>
 
-<div class="blurb">What can I do for you?</div><p>
+<div>What can I do for you?</div><p>
 
 In some situations, two plugins may want to communicate directly, talking about things
 that VDR doesn't handle itself. For example, a plugin may want to use features
@@ -1006,7 +1008,7 @@ that some other plugin offers, or it may want to inform other plugins about impo
 things it does. To receive requests or messages, a plugin can implement the
 following function:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool Service(const char *Id, void *Data = NULL);
 </pre></td></tr></table><p>
 
@@ -1023,7 +1025,7 @@ otherwise. The plugins have to agree in which situations the service
 may be called, for example whether the service may be called from every thread, or
 just from the main thread. A possible implementation could look like this:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 struct Hello_SetGreetingTime_v1_0 {
   int NewGreetingTime;
   };
@@ -1046,7 +1048,7 @@ this as a 'service supported' check without performing any actions.
 To send messages to, or request services from a specific plugin, one plugin can directly
 call another plugin's service function:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 Hello_SetGreetingTime_v1_0 hellodata;
 hellodata.NewGreetingTime = 3;
 cPlugin *Plugin = cPluginManager::GetPlugin("hello");
@@ -1066,11 +1068,11 @@ any plugin handled the request, or <tt>false</tt> if no plugin handled the reque
 
 <hr><h2><a name="SVDRP commands">SVDRP commands</a></h2>
 
-<div class="blurb">Infinite Diversity in Infinite Combinations</div><p>
+<div>Infinite Diversity in Infinite Combinations</div><p>
 
 A plugin can implement its own SVDRP commands through the two functions
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual const char **SVDRPHelpPages(void);
 virtual cString SVDRPCommand(const char *Cmd, const char *Option, int &amp;ReplyCode);
 </pre></td></tr></table><p>
@@ -1078,7 +1080,7 @@ virtual cString SVDRPCommand(const char *Cmd, const char *Option, int &amp;Reply
 The <tt>SVDRPHelpPages()</tt> function must return a pointer to a list of help
 strings for all of the plugin's SVDRP commands, like this
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 const char **cPluginSvdrpdemo::SVDRPHelpPages(void)
 {
   static const char *HelpPages[] = {
@@ -1109,7 +1111,7 @@ The actual processing of SVDRP commands for a plugin is done in its
 Here's an example of such a function, which implements the commands advertised in
 the above help texts:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cString cPluginSvdrpdemo::SVDRPCommand(const char *Command, const char *Option, int &amp;ReplyCode)
 {
   if (strcasecmp(Command, "DATE") == 0) {
@@ -1161,7 +1163,7 @@ global data.</b>
 
 <hr><h2><a name="Locking">Locking</a></h2>
 
-<div class="blurb">U can't touch this</div><p>
+<div>U can't touch this</div><p>
 
 When accessing global data structures, proper locking is absolutely necessary.
 <p>
@@ -1176,7 +1178,7 @@ Using one of these macros sets a lock on the structure, creates a local pointer 
 respective structure and makes sure the lock is released at the end of the current
 block:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 if (some condition) {
    LOCK_TIMERS_READ; // creates local const cTimers *Timers
    for (const cTimer *Timer = Timers-&gt;First(); Timer; Timer = Timers-&gt;Next(Timer)) {
@@ -1211,24 +1213,24 @@ to use locking with timeouts, and thread.h, classes <tt>cStateLock</tt> and
 
 <hr><h2><a name="Loading plugins into VDR">Loading plugins into VDR</a></h2>
 
-<div class="blurb">Saddling up!</div><p>
+<div>Saddling up!</div><p>
 
 Plugins are loaded into VDR using the command line option <b><tt>-P</tt></b>, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 vdr -Phello
 </pre></td></tr></table><p>
 
 If the plugin accepts command line options, they are given as part of the argument
 to the <b><tt>-P</tt></b> option, which then has to be enclosed in quotes:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 vdr -P"hello -a abc -b"
 </pre></td></tr></table><p>
 
 Any number of plugins can be loaded this way, each with its own <b><tt>-P</tt></b> option:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 vdr -P"hello -a abc -b" -Pdvd -Pmp3
 </pre></td></tr></table><p>
 
@@ -1236,7 +1238,7 @@ If you are not starting VDR from the VDR source directory (and thus your plugins
 cannot be found at their default location) you need to tell VDR the location of
 the plugins through the <b><tt>-L</tt></b> option:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 vdr -L/usr/lib/vdr -Phello
 </pre></td></tr></table><p>
 
@@ -1251,7 +1253,7 @@ and display their help and/or version information in addition to its own output.
 
 <hr><h2><a name="Building the distribution package">Building the distribution package</a></h2>
 
-<div class="blurb">Let's get this show on the road!</div><p>
+<div>Let's get this show on the road!</div><p>
 
 If you want to make your plugin available to other VDR users, you'll need to
 make a package that can be easily distributed.
@@ -1261,30 +1263,30 @@ provides the target <tt>dist</tt>, which does this for you.
 <p>
 Simply change into your source directory and execute <tt>make dist</tt>:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cd VDR/PLUGINS/src/hello
 make dist
 </pre></td></tr></table><p>
 
 After this you should find a file named like
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 vdr-hello-0.0.1.tgz
 </pre></td></tr></table><p>
 
 in your source directory, where <tt>hello</tt> will be replaced with your actual
 plugin's name, and <tt>0.0.1</tt> will be your plugin's current version number.
 
-<hr><h1 class="center"><a name="Part II - The Internal Interface">Part II - The Internal Interface</a></h1>
+<hr><h1><a name="Part II - The Internal Interface">Part II - The Internal Interface</a></h1>
 
 <hr><h2><a name="Status monitor">Status monitor</a></h2>
 
-<div class="blurb">A piece of the action</div><p>
+<div>A piece of the action</div><p>
 
 If a plugin wants to get informed on various events in VDR, it can derive a class from
 <tt>cStatus</tt>, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/status.h&gt;
 
 class cMyStatusMonitor : public cStatus {
@@ -1304,7 +1306,7 @@ void cMyStatusMonitor::ChannelSwitch(const cDevice *Device, int ChannelNumber, b
 An object of this class will be informed whenever the channel is switched on one of
 the DVB devices. It could be used in a plugin like this:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/plugin.h&gt;
 
 class cPluginStatus : public cPlugin {
@@ -1352,12 +1354,12 @@ the functions you actually want to use.
 
 <hr><h2><a name="Players">Players</a></h2>
 
-<div class="blurb">Play it again, Sam!</div><p>
+<div>Play it again, Sam!</div><p>
 
 Implementing a player is a two step process.
 First you need the actual player class, which is derived from the abstract <tt>cPlayer</tt>:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/player.h&gt;
 
 class cMyPlayer : public cPlayer {
@@ -1373,7 +1375,7 @@ What exactly you do in this class is entirely up to you. If you want to run a se
 thread which, e.g.,  reads data from a file, you can additionally derive your class from
 <tt>cThread</tt> and implement the necessary functionality:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/player.h&gt;
 
 class cMyPlayer : public cPlayer, cThread {
@@ -1391,7 +1393,7 @@ its own player for the VDR recordings.
 <p>
 To play the actual data, the player needs to call its member function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 int PlayPes(const uchar *Data, int Length, bool VideoOnly);
 </pre></td></tr></table><p>
 
@@ -1404,7 +1406,7 @@ desired data stream, and it must be delivered fast enough so that the
 DVB device doesn't run out of data.
 To avoid busy loops the player should call its member function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 bool DevicePoll(cPoller &amp;Poller, int TimeoutMs = 0);
 </pre></td></tr></table><p>
 
@@ -1416,14 +1418,14 @@ If the player can provide more than a single audio track, and has special
 requirements in order to set a given track, it can implement the
 following function to allow the device to set a specific track:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual void SetAudioTrack(eTrackType Type, const tTrackId *TrackId)
 </pre></td></tr></table><p>
 
 A player that has special requirements about audio tracks should announce its
 available audio tracks by calling
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 bool DeviceSetAvailableTrack(eTrackType Type, int Index, uint16_t Id, const char *Language = NULL, const char *Description = NULL)
 </pre></td></tr></table><p>
 
@@ -1432,7 +1434,7 @@ See <tt>device.h</tt> for details about the parameters for track handling.
 The second part needed here is a control object that receives user input from the main
 program loop and reacts on this by telling the player what to do:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/player.h&gt;
 
 class cMyControl : public cControl {
@@ -1451,7 +1453,7 @@ public:
 hand over a pointer to it to the <tt>cControl</tt> base class, so that it
 can be later attached to the primary DVB device:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cMyControl::cMyControl(void)
 :cControl(player = new cMyPlayer)
 {
@@ -1482,7 +1484,7 @@ Finally, to get things going, a plugin that implements a player (and the surroun
 infrastructure like displaying a list of playable stuff etc) simply has to call the
 static function <tt>cControl::Launch()</tt> with the player control object, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cControl::Launch(new cMyControl);
 </pre></td></tr></table><p>
 
@@ -1493,7 +1495,7 @@ use the primary DVB device, or the user decides to start a different replay).
 <p>
 The <tt>cPlayer</tt> class has a member function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 void DeviceStillPicture(const uchar *Data, int Length);
 </pre></td></tr></table><p>
 
@@ -1533,12 +1535,12 @@ ahead - it's your show...
 
 <hr><h2><a name="Receivers">Receivers</a></h2>
 
-<div class="blurb">Tapping into the stream...</div><p>
+<div>Tapping into the stream...</div><p>
 
 In order to receive any kind of data from a <tt>cDevice</tt>, a plugin must set up an
 object derived from the <tt>cReceiver</tt> class:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/receiver.h&gt;
 
 class cMyReceiver : public cReceiver, cThread {
@@ -1584,7 +1586,7 @@ in favor of a timer recording or live viewing).
 Once a <tt>cReceiver</tt> has been created, it needs to be <i>attached</i> to
 a <tt>cDevice</tt>:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cMyReceiver *Receiver = new cMyReceiver(123);
 
 cDevice::ActualDevice()-&gt;AttachReceiver(Receiver);
@@ -1599,13 +1601,13 @@ The <tt>cReceiver</tt> must be detached from its device before it is deleted.
 
 <hr><h2><a name="Filters">Filters</a></h2>
 
-<div class="blurb">A Fistful of Data</div><p>
+<div>A Fistful of Data</div><p>
 
 If you want to receive section data you have to implement a derived <tt>cFilter</tt>
 class which at least implements the <tt>Process()</tt> function and a constructor
 that sets the (initial) filter parameters:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/filter.h&gt;
 
 class cMyFilter : public cFilter {
@@ -1630,7 +1632,7 @@ void cMyFilter::Process(u_short Pid, u_char Tid, const u_char *Data, int Length)
 An instance of such a filter needs to be attached to the device from
 which it shall receive data, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cMyFilter *Filter = new cMyFilter();
 
 cDevice::ActualDevice()-&gt;AttachFilter(Filter);
@@ -1643,12 +1645,12 @@ See VDR/eit.c or VDR/pat.c to learn how to process filter data.
 
 <hr><h2><a name="The On Screen Display">The On Screen Display</a></h2>
 
-<div class="blurb">Window to the world</div><p>
+<div>Window to the world</div><p>
 
 If a plugin needs to have total control over the OSD, it can call the
 static function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/osd.h&gt;
 
 cOsd *MyOsd = cOsdProvider::NewOsd(x, y);
@@ -1658,7 +1660,7 @@ where <tt>x</tt> and <tt>y</tt> are the coordinates of the upper left corner
 of the OSD area on the screen. Such an OSD doesn't display anything
 yet, so you need to at least call the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 tArea Area = { 0, 0, 100, 100, 4 };
 MyOsd-&gt;SetAreas(&amp;Area, 1);
 </pre></td></tr></table><p>
@@ -1677,7 +1679,7 @@ Since it is often not really necessary to have hundreds or thousands of colors
 all over the OSD area, a plugin can divide the total drawing area into several
 sub-areas with different color depths and separate color palettes, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 tArea Area = { 0, 0, 99, 99, 4 };
 if (osd-&gt;CanHandleAreas(Area, 1) == oeOk)
    osd-&gt;SetAreas(&amp;Area, 1);
@@ -1712,7 +1714,7 @@ color. In order to not use up the whole color palette for a single color
 combination (and thus be unable to draw any other colors at all), it may be
 useful to call
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 osd-&gt;SetAntiAliasGranularity();
 </pre></td></tr></table><p>
 
@@ -1726,7 +1728,7 @@ function, or any of the skin classes a plugin might implement.
 If a plugin runs a separate thread and wants to issue a message directly from
 within that thread, it can call
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 int cSkins::QueueMessage(eMessageType Type, const char *s, int Seconds = 0, int Timeout = 0);
 </pre></td></tr></table><p>
 
@@ -1734,7 +1736,7 @@ to queue that message for display. See <tt>VDR/skins.h</tt> for details.
 
 <hr><h2><a name="Skins">Skins</a></h2>
 
-<div class="blurb">The emperor's new clothes</div><p>
+<div>The emperor's new clothes</div><p>
 
 The way VDR displays its menus to the user is implemented through <i>skins</i>.
 A particular skin provides several functions that return objects to be used
@@ -1749,7 +1751,7 @@ arbitrary skin of its own by doing something similar to what's done in
 The first step in implementing a new skin is to derive a class from <tt>cSkin</tt>
 that provides the handling objects necessary to do the actual work:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/skins.h&gt;
 
 class cMySkin : public cSkin {
@@ -1773,7 +1775,7 @@ if you want to make the colors used by your skin configurable.
 To add your new skin to the list of skins available to the user in Setup/OSD/Skin,
 all you need to do is create a new object of your skin class, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 new cMySkin;
 </pre></td></tr></table><p>
 
@@ -1783,7 +1785,7 @@ Do not delete this object, it will be automatically deleted when the program end
 In order to be able to easily identify plugins that implement a skin it is recommended
 that the name of such a plugin should be
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 skinxyz
 </pre></td></tr></table><p>
 
@@ -1791,7 +1793,7 @@ where <tt>xyz</tt> is the actual name of the skin.
 
 <hr><h2><a name="Themes">Themes</a></h2>
 
-<div class="blurb">Eye of the beholder...</div><p>
+<div>Eye of the beholder...</div><p>
 
 A <i>theme</i> is a collection of colors that can be used by a <a href="#Skins">skin</a>.
 Since every skin most likely has its own idea about what parts of it can be
@@ -1802,13 +1804,13 @@ will be actually used can be defined in Setup/OSD/Theme.
 <p>
 In order to make a skin "themeable" is shall create an object of type cTheme, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 static cTheme Theme;
 </pre></td></tr></table><p>
 
 The next step is to define the colors that shall be provided by this theme, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 THEME_CLR(Theme, clrTitle,        0xFFBC8024);
 THEME_CLR(Theme, clrButtonRedFg,  clrWhite);
 THEME_CLR(Theme, clrButtonRedBg,  clrRed);
@@ -1829,7 +1831,7 @@ and Blue component, respectively), or one of the predefined color names from
 In the actual drawing code of a skin, the color names defined with the <tt>THEME_CLR()</tt>
 macros can be used to fetch the actual color values from the theme, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 osd-&gt;DrawText(x, y, s, Theme.Color(clrButtonRedFg), Theme.Color(clrButtonRedBg), font);
 </pre></td></tr></table><p>
 
@@ -1839,7 +1841,7 @@ files (see <tt>man vdr(5)</tt> for information about the format of a theme file)
 
 <hr><h2><a name="Devices">Devices</a></h2>
 
-<div class="blurb">Expanding the possibilities</div><p>
+<div>Expanding the possibilities</div><p>
 
 By default VDR is based on using DVB PCI cards that are supported by the
 LinuxDVB driver. However, a plugin can implement additional devices that
@@ -1853,7 +1855,7 @@ stream and displays it, for instance, on an existing graphics adapter.
 <p>
 To implement an additional device, a plugin must derive a class from <tt>cDevice</tt>:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/device.h&gt;
 
 class cMyDevice : public cDevice {
@@ -1872,7 +1874,7 @@ the <tt>cDvbDevice</tt>, which is used to access the DVB PCI cards.
 If the new device can receive, it most likely needs to provide a way of
 selecting which channel it shall tune to:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual int NumProvidedSystems(void) const;
 virtual bool ProvidesSource(int Source) const;
 virtual bool ProvidesTransponder(const cChannel *Channel) const;
@@ -1889,7 +1891,7 @@ respectively.
 If the device can provide more than a single audio track, it can implement the
 following function to make them available:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual void SetAudioTrackDevice(eTrackType Type);
 virtual int GetAudioChannelDevice(void);
 virtual void SetAudioChannelDevice(int AudioChannel);
@@ -1900,7 +1902,7 @@ virtual void SetAudioChannelDevice(int AudioChannel);
 <p>
 A device that can be used for recording must implement the functions
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool SetPid(cPidHandle *Handle, int Type, bool On);
 virtual bool OpenDvr(void);
 virtual void CloseDvr(void);
@@ -1917,7 +1919,7 @@ must deliver exactly one such packet (if one is currently available).
 <p>
 The functions to implement replaying capabilities are
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool HasDecoder(void) const;
 virtual bool CanReplay(void) const;
 virtual bool SetPlayMode(ePlayMode PlayMode);
@@ -1937,7 +1939,7 @@ virtual int PlayVideo(const uchar *Data, int Length);
 In addition, the following functions may be implemented to provide further
 functionality:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool GrabImage(const char *FileName, bool Jpeg = true, int Quality = -1, int SizeX = -1, int SizeY = -1);
 virtual void SetVideoFormat(bool VideoFormat16_9);
 virtual void SetVolumeDevice(int Volume);
@@ -1949,7 +1951,7 @@ virtual void SetVolumeDevice(int Volume);
 If your device provides section filtering capabilities it can implement
 the functions
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual int OpenFilter(u_short Pid, u_char Tid, u_char Mask);
 virtual int ReadFilter(int Handle, void *Buffer, size_t Length);
 virtual void CloseFilter(int Handle);
@@ -1961,7 +1963,7 @@ filter parameters.
 In order to actually start section handling, the
 device also needs to call the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 StartSectionHandler();
 </pre></td></tr></table><p>
 
@@ -1979,7 +1981,7 @@ an "OSD provider" class, derived from <tt>cOsdProvider</tt>, which, when its <tt
 function is called, returns an object derived from <tt>cOsd</tt>, which can be used to
 access the device's OSD:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 class cMyOsdProvider : public cOsdProvider {
 public:
   cMyOsdProvider(void);
@@ -1990,7 +1992,7 @@ public:
 In its <tt>MakePrimaryDevice()</tt> function the device shall create an object
 of this class, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 void cMyDevice::MakePrimaryDevice(bool On)
 {
   new cMyOsdProvider;
@@ -2010,7 +2012,7 @@ output with the video signal, doesn't matter.
 In order to be able to determine the proper size of the OSD, the device
 should implement the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual void GetOsdSize(int &amp;Width, int &amp;Height, double &amp;Aspect);
 </pre></td></tr></table><p>
 
@@ -2044,7 +2046,7 @@ situations where the setup is so special that it requires considerations that
 exceed the scope of the core VDR code.
 This is where <i>device hooks</i> can be used.
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 class cMyDeviceHook : public cDeviceHook {
 public:
   cMyDeviceHook(void);
@@ -2057,7 +2059,7 @@ In its <tt>DeviceProvidesTransponder()</tt> function the device hook can take
 whatever actions are necessary to determine whether the given Device can
 provide the given Channel's transponder, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 bool cMyDeviceHook::DeviceProvidesTransponder(const cDevice *Device, const cChannel *Channel) const
 {
   if (<i>condition where Device can't provide Channel</i>)
@@ -2070,7 +2072,7 @@ In its <tt>DeviceProvidesEIT()</tt> function the device hook can take
 whatever actions are necessary to determine whether the given Device can
 provide EIT data, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 bool cMyDeviceHook::DeviceProvidesEIT(const cDevice *Device) const
 {
   if (<i>condition where Device can't provide EIT data</i>)
@@ -2082,7 +2084,7 @@ bool cMyDeviceHook::DeviceProvidesEIT(const cDevice *Device) const
 A plugin that creates a derived cDeviceHook shall do so in its <tt>Initialize()</tt>
 function, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 new cMyDeviceHook;
 </pre></td></tr></table><p>
 
@@ -2090,7 +2092,7 @@ and shall not delete this object. It will be automatically deleted when the prog
 
 <hr><h2><a name="Positioners">Positioners</a></h2>
 
-<div class="blurb">Now you see me - now you don't!</div><p>
+<div>Now you see me - now you don't!</div><p>
 
 If you are using a positioner (also known as "motor" or "rotor") to move your
 satellite dish to receive various satellites, you will be using the 'P' command
@@ -2100,7 +2102,7 @@ uses its builtin DiSEqC positioner control. If your positioner requires a differ
 method of controlling (like maybe via a serial link), you can derive a class
 from <tt>cPositioner</tt>, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/positioner.h&gt;
 
 class cMyPositioner : public cPositioner {
@@ -2129,7 +2131,7 @@ when the program ends).
 
 <hr><h2><a name="Audio">Audio</a></h2>
 
-<div class="blurb">"The stereo effect may only be experienced if stereo equipment is used!"</div><p>
+<div>"The stereo effect may only be experienced if stereo equipment is used!"</div><p>
 
 There are many different ways to replay additional audio tracks, like Dolby Digital.
 So VDR offers a plugin interface that allows for the implementation of any kind of
@@ -2138,7 +2140,7 @@ audio replay facility.
 To implement a new audio output facility, simply derive a class from <tt>cAudio</tt>,
 as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/audio.h&gt;
 #include &lt;vdr/thread.h&gt;
 
@@ -2172,7 +2174,7 @@ be muted, or any buffered data shall be cleared, respectively.
 
 <hr><h2><a name="Remote Control">Remote Control</a></h2>
 
-<div class="blurb">The joy of zapping!</div><p>
+<div>The joy of zapping!</div><p>
 
 There are several ways to control the operation of VDR. The builtin methods
 are using the PC keyboard, a homebuilt RCU unit or the LIRC interface.
@@ -2182,7 +2184,7 @@ remote control, so a plugin can use the <tt>cRemote</tt> class to do that.
 The simplest method for a plugin to issue commands to VDR is to call the
 static function <tt>cRemote::Put(eKeys Key)</tt>, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cRemote::Put(kUp);
 </pre></td></tr></table><p>
 
@@ -2194,7 +2196,7 @@ In cases where the incoming codes are not known, or not all available keys may
 be supported by the actual remote control in use, you may want to derive your
 own remote control class from <tt>cRemote</tt>, as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/remote.h&gt;
 #include &lt;vdr/thread.h&gt;
 
@@ -2219,7 +2221,7 @@ when the program ends).
 <p>
 The constructor of your remote control class should look like this
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 cMyRemote::cMyRemote(const char *Name)
 :cRemote(Name)
 {
@@ -2239,7 +2241,7 @@ member variables, you should do so before calling <tt>Start()</tt>.
 If your remote control for some reason can't work (maybe because it was unable to
 open some file handle it requires) it can implement the virtual function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool Ready(void);
 </pre></td></tr></table><p>
 
@@ -2260,7 +2262,7 @@ If your remote control class needs some setup data that shall be
 readily available next time VDR starts (without having to go through the initialization
 procedure again) it can use the <tt>cRemote</tt> member functions
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 void PutSetup(const char *Setup);
 const char *GetSetup(void);
 </pre></td></tr></table><p>
@@ -2274,7 +2276,7 @@ The <tt>cRemote</tt> class assumes that any incoming remote control code can be
 expressed as a character string. So whatever data your remote control provides
 needs to be given to the base class by calling
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 Put(const char *Code, bool Repeat = false, bool Release = false);
 </pre></td></tr></table><p>
 
@@ -2285,7 +2287,7 @@ Since a common case for remote control data is to be given as a numerical
 value, there is another <tt>Put()</tt> function available for your convenience,
 which takes a 64 bit unsigned integer value instead of a character string:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 Put(uint64 Code, bool Repeat = false, bool Release = false);
 </pre></td></tr></table><p>
 
@@ -2298,7 +2300,7 @@ users to configure the behavior of this function.
 
 <hr><h2><a name="Conditional Access">Conditional Access</a></h2>
 
-<div class="blurb">Members only!</div><p>
+<div>Members only!</div><p>
 
 Pay TV providers usually encrypt their broadcasts, so that only viewers who
 have the proper smart card can watch them. Such a smart card needs to be inserted
@@ -2325,7 +2327,7 @@ several low level functions that handle the actual data transfer (see <tt>dvbci.
 for example). The decision whether the adapter can actually be assigned to different
 devices is made in the function
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 virtual bool Assign(cDevice *Device, bool Query = false);
 </pre></td></tr></table><p>
 
@@ -2333,14 +2335,14 @@ See the description of this function in <tt>ci.h</tt> for details.
 
 <hr><h2><a name="Electronic Program Guide">Electronic Program Guide</a></h2>
 
-<div class="blurb">The grass is always greener on the other side...</div><p>
+<div>The grass is always greener on the other side...</div><p>
 
 In case the <i>Electronic Program Guide (EPG)</i> provided by the broadcaster
 isn't sufficient for your taste, you can implement a <tt>cEpgHandler</tt> to
 improve it from external sources. For instance, to replace the description
 of the broadcaster's EPG with one from some external database, you could do:
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/epg.h&gt;
 
 class cMyEpgHandler : public cEpgHandler {
@@ -2363,14 +2365,14 @@ See <tt>VDR/epg.h</tt> for details.
 
 <hr><h2><a name="The video directory">The video directory</a></h2>
 
-<div class="blurb">Bits and pieces...</div><p>
+<div>Bits and pieces...</div><p>
 
 By default VDR assumes that the video directory consists of one large
 volume, on which it can store its recordings. If you want to distribute your
 recordings over several physical drives, you can derive from <tt>cVideoDirectory</tt>,
 as in
 
-<p><table><tr><td class="code"><pre>
+<p><table><tr><td><pre>
 #include &lt;vdr/videodir.h&gt;
 
 class cMyVideoDirectory : public cVideoDirectory {
@@ -2394,3 +2396,5 @@ You should create your derived video directory object in the
 Note that the object has to be created on the heap (using <tt>new</tt>),
 and you shall not delete it at any point (it will be deleted automatically
 when the program ends).
+
+
