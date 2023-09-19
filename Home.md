@@ -8,6 +8,7 @@ All wiki pages (except for this one) are auto generated from VDR source files an
 * [VDR manual](VDR-manual)<sup>(1)</sup>
 * [VDR command reference](VDR-command-reference)<sup>(2)</sup>
 * [VDR file formats and conventions](VDR-file-formats-and-conventions)<sup>(3)</sup>
+* [svdrpsend command reference](svdrpsend-command-reference)<sup>(4)</sup>
 * SVDRP help
 * PLUGINS.html
 
@@ -16,3 +17,4 @@ All wiki pages (except for this one) are auto generated from VDR source files an
 (1) [MANUAL](git.tvdr.de/?p=vdr.git;a=blob;f=MANUAL)
 (2) [vdr.1](git.tvdr.de/?p=vdr.git;a=blob;f=vdr.1)
 (3) [vdr.5](git.tvdr.de/?p=vdr.git;a=blob;f=vdr.5)
+(4) [svdrpsend.1](git.tvdr.de/?p=vdr.git;a=blob;f=svdrpsend.1)
