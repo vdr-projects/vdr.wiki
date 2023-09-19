@@ -13,4 +13,4 @@ All wiki pages (except for this one) are auto generated from VDR source files an
 
 ## Sources
 
-(1)
+(1)[MANUAL](git.tvdr.de/?p=vdr.git;a=blob;f=MANUAL)
