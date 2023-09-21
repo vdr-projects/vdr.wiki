@@ -169,5 +169,5 @@ Answers are in the format:
 
     <reply code><-|space><text>\n
 
-In the last line returned as an answer to a command, the "-" will be replaced by a space character.
+In the last line, returned as an answer to a command, the "-" will be replaced by a space character.
 
