@@ -1,4 +1,4 @@
-# Welcome to the vdr wiki!
+# Welcome to the VDR wiki!
 
 This Wiki consists of documentation that comes with VDR itself, but prepared for easy web access for you to read in your browser.
 All wiki pages (except for this one) are auto generated from VDR source files and so can not be edited here. The actual source files are always referenced next to the links in the following overview.
