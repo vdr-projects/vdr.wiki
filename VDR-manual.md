@@ -72,7 +72,7 @@
                 (defined in 'keymacros.conf')
 
   Note that in normal viewing mode (no OSD active) the color keys can have user
-  defined functionality, as configured in 'keymacros.conf'.
+  defined functionality, as configured in '<a href="VDR-file-formats-and-conventions#key-macros">keymacros.conf</a>'.
   The default assignment is
 
     Red       Recordings menu
@@ -240,7 +240,7 @@
 
 ## Switching through channel groups
 
-  If the 'channels.conf' file contains "group separators" you can switch
+  If the '<a href="VDR-file-formats-and-conventions#channels">channels.conf</a>' file contains "group separators" you can switch
   through these groups by pressing the "Left" and "Right" key while no
   menu is being displayed. The channel display will show the name of the
   group, and if you press the "Ok" key while the group name is being
@@ -313,12 +313,12 @@
 
 ## Processing Recordings
 
-  The configuration file 'reccmds.conf' can be used to define system commands
+  The configuration file '<a href="VDR-file-formats-and-conventions#recording-commands">reccmds.conf</a>' can be used to define system commands
   that can be applied to the recording that is currently highlighted in the
   "Recordings" menu. The "Red" key in the "Recordings" menu opens the "Recording
-  commands" menu if there are commands defined in the file 'reccmds.conf'. Pressing
+  commands" menu if there are commands defined in the file '<a href="VDR-file-formats-and-conventions#recording-commands">reccmds.conf</a>'. Pressing
   one of the keys '1'..'9' in the "Recordings" menu executes the corresponding
-  command from 'reccmds.conf' (see also "Executing system commands" below).
+  command from '<a href="VDR-file-formats-and-conventions#recording-commands">reccmds.conf</a>' (see also "Executing system commands" below).
 
 ## Replay Control
 

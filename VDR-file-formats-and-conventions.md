@@ -712,11 +712,11 @@ The '?' at the end of the "Check for new mail?" entry will prompt the user wheth
 <tbody>
 <tr>
 <td style="text-align: left;">&lt;channel id&gt;</td>
-<td style="text-align: left;">is the "channel ID", made up from the parameters defined in 'channels.conf'</td>
+<td style="text-align: left;">is the "channel ID", made up from the parameters defined in '<a href="VDR-file-formats-and-conventions#channels">channels.conf</a>'</td>
 </tr>
 <tr>
 <td style="text-align: left;">&lt;channel name&gt;</td>
-<td style="text-align: left;">is the "name" as in 'channels.conf' (for information only, may be left out)</td>
+<td style="text-align: left;">is the "name" as in '<a href="VDR-file-formats-and-conventions#channels">channels.conf</a>' (for information only, may be left out)</td>
 </tr>
 <tr>
 <td style="text-align: left;">&lt;event id&gt;</td>
