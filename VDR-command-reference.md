@@ -197,7 +197,7 @@
 </dd>
 </dl>
 <h1>SEE ALSO</h1>
-<p>[vdr(5)](VDR-file-formats-and-conventions),[svdrpsend(1)](svdrpsend-command-reference)</p>
+<p>[vdr(5)](VDR-file-formats-and-conventions), [svdrpsend(1)](svdrpsend-command-reference)</p>
 <h1>AUTHOR</h1>
 <p>Written by Klaus Schmidinger, with contributions from many others. See the file <em>CONTRIBUTORS</em> in the <strong>vdr</strong> source distribution.</p>
 <h1>REPORTING BUGS</h1>
