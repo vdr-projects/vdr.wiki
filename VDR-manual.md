@@ -652,7 +652,7 @@ timer, making "TITLE - EPISODE" and "TITLE: EPISODE" the same.
   within the current one; if the "Sub folder" option is set to "yes", this will
   be a folder that contains other folders (indicated by "..." following the
   folder name in the list). The "Yellow" key deletes the current folder (note
-  that this will merely delete the folder definition stored in 'folders.conf'
+  that this will merely delete the folder definition stored in '<a href="VDR-file-formats-and-conventions#folders">folders.conf</a>'
   and has no effect on existing timers or recordings). The "Blue" key can be
   used to edit an existing folder definition. The "Red" key opens a folder that
   contains sub folders, while pressing Ok selects the current folder. Once a
