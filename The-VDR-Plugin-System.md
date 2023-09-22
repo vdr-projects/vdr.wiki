@@ -1837,7 +1837,7 @@ osd-&gt;DrawText(x, y, s, Theme.Color(clrButtonRedFg), Theme.Color(clrButtonRedB
 
 By default this will use the colors that have been defined in the respective
 <tt>THEME_CLR()</tt> line, but may be overwritten through user supplied theme
-files (see <tt>man [vdr(5)](VDR-file-formats-and-conventions)</tt> for information about the format of a theme file).
+files (see <tt>man <a href="VDR-file-formats-and-conventions">vdr(5)</a></tt> for information about the format of a theme file).
 
 <hr><h2>Devices</h2>
 

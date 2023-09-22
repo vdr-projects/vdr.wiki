@@ -1311,20 +1311,20 @@ timer, making "TITLE - EPISODE" and "TITLE: EPISODE" the same.
 ## Executing system commands
 
   The "VDR" menu option "Commands" allows you to execute any system commands
-  defined in the configuration file '[commands.conf](VDR-file-formats-and-conventions#commands)' (see [vdr(5)](VDR-file-formats-and-conventions) for details).
+  defined in the configuration file '<a href="VDR-file-formats-and-conventions#commands">commands.conf</a>' (see <a href="VDR-file-formats-and-conventions">vdr(5)</a> for details).
   The "Commands" option will only be present in the "VDR" menu if a valid
-  '[commands.conf](VDR-file-formats-and-conventions#commands)' file containing at least one command definition has been
+  '<a href="VDR-file-formats-and-conventions#commands">commands.conf</a>' file containing at least one command definition has been
   found at program start.
 
   This feature can be used to do virtually anything, like checking for new
   mail, displaying the CPU temperature - you name it! All you need to do is
-  enter the necessary command definition into '[commands.conf](VDR-file-formats-and-conventions#commands)' and implement
+  enter the necessary command definition into '<a href="VDR-file-formats-and-conventions#commands">commands.conf</a>' and implement
   the actual command that will be called. Such a command can typically be a
   shell script or a Perl program. Anything that command writes to stdout will
   be displayed on a result screen after executing the command. This screen will
   use a 'fixed' font so that you can generate formatted output. In order to
   avoid error messages going to stderr, command definitions should redirect
-  stderr to stdout (see [vdr(5)](VDR-file-formats-and-conventions)).
+  stderr to stdout (see <a href="VDR-file-formats-and-conventions">vdr(5)</a>).
 
     WARNING: THE COMMANDS DEFINED IN 'commands.conf' WILL BE EXECUTED UNDER THE
     =======  SAME USER ID THAT VDR IS RUNNING WITH. BE VERY CAREFUL WHEN

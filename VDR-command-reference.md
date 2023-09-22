@@ -6,9 +6,7 @@
 <h1>NAME</h1>
 <p>vdr - the Video Disk Recorder</p>
 <h1>SYNOPSIS</h1>
-<p><strong>vdr</strong>
-
-[options]</p>
+<p><strong>vdr</strong> [options]</p>
 <h1>DESCRIPTION</h1>
 <p><strong>vdr</strong> implements a complete digital Set-Top Box and Video Recorder. It can work with signals received from satellites (DVB-S) as well as cable (DVB-C) and terrestrial (DVB-T) signals.</p>
 <p>At least one DVB card is required to run <strong>vdr</strong>. With it you can watch live TV while recording one or more other broadcasts from the same transponder. It is also possible to start watching a recorded programme before the live broadcast has ended (<strong>time shifting</strong>). In order to record from different transponders simultaneously two or more DVB cards are necessary. By default <strong>vdr</strong> can support up to eight DVB cards. The primary DVB card (the one your TV set is connected to) can either be a "full featured" card, which means it contains an MPEG decoder and provides audio and video signal outputs, or you can use some third party plugin that implements software decoding of the MPEG data and displays it via the system's graphics adapter.</p>
@@ -128,7 +126,7 @@
 <dd><p>Activate the watchdog timer with a timeout of <em>sec</em> seconds. A value of <strong>0</strong> (default) disables the watchdog.</p>
 </dd>
 </dl>
-<p>If started without any options, vdr tries to read command line options from files named '*.conf' in the directory /etc/vdr/conf.d. Files are read in alphabetical order. See [vdr(5)](VDR-file-formats-and-conventions) for details.</p>
+<p>If started without any options, vdr tries to read command line options from files named '*.conf' in the directory /etc/vdr/conf.d. Files are read in alphabetical order. See <a href="VDR-file-formats-and-conventions">vdr(5)</a> for details.</p>
 <h1>SIGNALS</h1>
 <dl>
 <dt><h3><strong>SIGINT, SIGTERM</strong></h3></dt>
@@ -199,9 +197,7 @@
 </dd>
 </dl>
 <h1>SEE ALSO</h1>
-<p>
-
-[vdr(5)](VDR-file-formats-and-conventions),[svdrpsend(1)](svdrpsend-command-reference)</p>
+<p><a href="VDR-file-formats-and-conventions">vdr(5)</a>,<a href="svdrpsend-command-reference">svdrpsend(1)</a></p>
 <h1>AUTHOR</h1>
 <p>Written by Klaus Schmidinger, with contributions from many others. See the file <em>CONTRIBUTORS</em> in the <strong>vdr</strong> source distribution.</p>
 <h1>REPORTING BUGS</h1>

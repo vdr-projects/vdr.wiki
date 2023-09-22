@@ -26,7 +26,5 @@
 <p>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation.</p>
 <p>On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>
 <h1>SEE ALSO</h1>
-<p>
-
-[vdr(1)](VDR-command-reference), [vdr(5)](VDR-file-formats-and-conventions)</p>
+<p><a href="VDR-command-reference">vdr(1)</a>, <a href="VDR-file-formats-and-conventions">vdr(5)</a></p>
 
