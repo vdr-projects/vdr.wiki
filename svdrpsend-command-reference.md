@@ -27,6 +27,6 @@
 <p>On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>
 <h1>SEE ALSO</h1>
 <p>
-[vdr(1)](VDR-command-reference), 
-[vdr(5)](VDR-file-formats-and-conventions)</p>
+
+[vdr(1)](VDR-command-reference), [vdr(5)](VDR-file-formats-and-conventions)</p>
 
