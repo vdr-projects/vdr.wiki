@@ -846,7 +846,7 @@ The '?' at the end of the "Check for new mail?" entry will prompt the user wheth
 --longarg=123</code></pre>
 <p>Any lines that begin with '#' as the first non-whitespace character are considered comments and are ignored. A command line option file consists of one or more sections, indicated by '[name]', where 'name' is either the fixed word 'vdr' (if this section contains options for the main VDR program) or the name of the plugin this section applies to. Each option must be written on a separate line, including the leading '-' (for a short option) or '--' (for a long option). If the option has additional arguments, they have to be written on the same line as the option itself, separated from the option with a blank (short option) or equal sign (long option).</p>
 <h1>SEE ALSO</h1>
-<p><strong>vdr</strong>(1)</p>
+<p>[vdr(1)](VDR-command-reference)</p>
 <h1>AUTHOR</h1>
 <p>Written by Klaus Schmidinger.</p>
 <h1>REPORTING BUGS</h1>

@@ -126,7 +126,7 @@
 <dd><p>Activate the watchdog timer with a timeout of <em>sec</em> seconds. A value of <strong>0</strong> (default) disables the watchdog.</p>
 </dd>
 </dl>
-<p>If started without any options, vdr tries to read command line options from files named '*.conf' in the directory /etc/vdr/conf.d. Files are read in alphabetical order. See vdr(5) for details.</p>
+<p>If started without any options, vdr tries to read command line options from files named '*.conf' in the directory /etc/vdr/conf.d. Files are read in alphabetical order. See [vdr(5)](VDR-file-formats-and-conventions) for details.</p>
 <h1>SIGNALS</h1>
 <dl>
 <dt><h3><strong>SIGINT, SIGTERM</strong></h3></dt>
@@ -197,7 +197,7 @@
 </dd>
 </dl>
 <h1>SEE ALSO</h1>
-<p><strong>vdr</strong>(5),<strong>svdrpsend</strong>(1)</p>
+<p>[vdr(5)](VDR-file-formats-and-conventions),[svdrpsend(1)](svdrpsend-command-reference)</p>
 <h1>AUTHOR</h1>
 <p>Written by Klaus Schmidinger, with contributions from many others. See the file <em>CONTRIBUTORS</em> in the <strong>vdr</strong> source distribution.</p>
 <h1>REPORTING BUGS</h1>
