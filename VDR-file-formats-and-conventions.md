@@ -592,7 +592,7 @@ The '?' at the end of the "Check for new mail?" entry will prompt the user wheth
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>F</strong></td>
-<td style="text-align: left;">&lt;frame rate&gt;</td>
+<td style="text-align: left;">&lt;frame rate&gt; &lt;frame width&gt; &lt;frame height&gt; &lt;scan type&gt; &lt;aspect ratio&gt;</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>L</strong></td>
