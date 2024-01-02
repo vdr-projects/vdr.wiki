@@ -5,18 +5,18 @@ All wiki pages (except for this one) are [auto generated](https://github.com/vdr
 
 ## Table of contents
 
-* [VDR manual](VDR-manual)<sup>(1)</sup>
-* [VDR command reference](VDR-command-reference)<sup>(2)</sup>
-* [VDR file formats and conventions](VDR-file-formats-and-conventions)<sup>(3)</sup>
-* [svdrpsend command reference](svdrpsend-command-reference)<sup>(4)</sup>
-* [SVDRP help](SVDRP-help)<sup>(5)</sup>
-* [The VDR Plugin System](The-VDR-Plugin-System)<sup>(6)</sup>
+* [VDR manual](VDR-manual)<sup>[1]</sup>
+* [VDR command reference](VDR-command-reference)<sup>[2]</sup>
+* [VDR file formats and conventions](VDR-file-formats-and-conventions)<sup>[3]</sup>
+* [svdrpsend command reference](svdrpsend-command-reference)<sup>[4]</sup>
+* [SVDRP help](SVDRP-help)<sup>[5]</sup>
+* [The VDR Plugin System](The-VDR-Plugin-System)<sup>[6]</sup>
 
 ## Sources
 
-(1) [MANUAL](http://git.tvdr.de/?p=vdr.git;a=blob;f=MANUAL)<br/>
-(2) [vdr.1](http://git.tvdr.de/?p=vdr.git;a=blob;f=vdr.1)<br/>
-(3) [vdr.5](http://git.tvdr.de/?p=vdr.git;a=blob;f=vdr.5)<br/>
-(4) [svdrpsend.1](http://git.tvdr.de/?p=vdr.git;a=blob;f=svdrpsend.1)<br/>
-(5) [svdrp.c](http://git.tvdr.de/?p=vdr.git;a=blob;f=svdrp.c)<br/>
-(6) [PLUGINS.html](http://git.tvdr.de/?p=vdr.git;a=blob;f=PLUGINS.html)<br/>
+1. [MANUAL](http://git.tvdr.de/?p=vdr.git;a=blob;f=MANUAL)<br/>
+2. [vdr.1](http://git.tvdr.de/?p=vdr.git;a=blob;f=vdr.1)<br/>
+3. [vdr.5](http://git.tvdr.de/?p=vdr.git;a=blob;f=vdr.5)<br/>
+4. [svdrpsend.1](http://git.tvdr.de/?p=vdr.git;a=blob;f=svdrpsend.1)<br/>
+5. [svdrp.c](http://git.tvdr.de/?p=vdr.git;a=blob;f=svdrp.c)<br/>
+6. [PLUGINS.html](http://git.tvdr.de/?p=vdr.git;a=blob;f=PLUGINS.html)<br/>
