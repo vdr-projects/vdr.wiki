@@ -196,8 +196,8 @@
 <section>
 <h1>SIGNALS</h1>
 <dl>
-  <dt><h3><a class="permalink" href="#SIGINT,"><b>SIGINT,
-    SIGTERM</b></a></h3></dt>
+  <dt><h3>SIGINT,
+    SIGTERM</h3></dt>
   <dd>Program exits with status 0.</dd>
   <dt><h3>SIGHUP</h3></dt>
   <dd>Program exits with status 1. This can be used to force a reload, for
@@ -205,8 +205,8 @@
 </dl>
 </section>
 <section>
-<h1><a class="permalink" href="#EXIT_STATUS">EXIT
-  STATUS</a></h1>
+<h1>EXIT
+  STATUS</h1>
 <dl>
   <dt><h3>0</h3></dt>
   <dd>Successful program execution.</dd>
@@ -263,8 +263,8 @@
 </dl>
 </section>
 <section>
-<h1><a class="permalink" href="#SEE_ALSO">SEE
-  ALSO</a></h1>
+<h1>SEE
+  ALSO</h1>
 <p><a href="VDR-file-formats-and-conventions">vdr(5)</a>,<a href="svdrpsend-command-reference">svdrpsend(1)</a></p>
 </section>
 <section>
@@ -273,8 +273,8 @@
     See the file <i>CONTRIBUTORS</i> in the <b>vdr</b> source distribution.</p>
 </section>
 <section>
-<h1><a class="permalink" href="#REPORTING_BUGS">REPORTING
-  BUGS</a></h1>
+<h1>REPORTING
+  BUGS</h1>
 <p>Report bugs to &lt;vdr-bugs@tvdr.de&gt;.</p>
 </section>
 <section>

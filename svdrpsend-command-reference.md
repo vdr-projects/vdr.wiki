@@ -41,8 +41,8 @@
     License can be found in /usr/share/common-licenses/GPL.</p>
 </section>
 <section>
-<h1><a class="permalink" href="#SEE_ALSO">SEE
-  ALSO</a></h1>
+<h1>SEE
+  ALSO</h1>
 <p><a href="VDR-command-reference">vdr(1)</a>, <a href="VDR-file-formats-and-conventions">vdr(5)</a></p>
 </section>
 </div>
