@@ -18,10 +18,10 @@
 <section>
 <h1>OPTIONS</h1>
 <dl>
-  <dt><h3>-d</b> <i>hostname</i></h3></dt>
+  <dt><h3>-d hostname</h3></dt>
   <dd>Accesses the VDR at the specified <i>hostname</i> (default is
     localhost).</dd>
-  <dt><h3>-p</b> <i>port</i></h3></dt>
+  <dt><h3>-p port</h3></dt>
   <dd>Uses the SVDRP port number <i>port</i> (default is 6419).</dd>
 </dl>
 </section>
