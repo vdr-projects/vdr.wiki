@@ -3,7 +3,7 @@
 <div>
 <h1>The VDR Plugin System</h1>
 
-<b>Version 2.6</b>
+<b>Version 2.7</b>
 <p>
 Copyright &copy; 2021 Klaus Schmidinger<br>
 <a href="mailto:vdr@tvdr.de">vdr@tvdr.de</a><br>

@@ -1290,7 +1290,7 @@ Calendar: date;echo;cal
 <table>
   <tr>
     <td>27 Dec 2021</td>
-    <td>2.6</td>
+    <td>2.7</td>
   </tr>
 </table>
 

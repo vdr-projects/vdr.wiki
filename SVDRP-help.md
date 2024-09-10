@@ -1,5 +1,9 @@
 # SVDRP help
 ## SVDRP commands
+### AUDI [ &lt;number&gt; ]
+
+Lists the currently available audio tracks in the format 'number language description'. The number indicates the track type (1..32 = MP2, 33..48 = Dolby). The currently selected track has its description prefixed with '*'. If a number is given (which must be one of the track numbers listed) audio is switched to that track. Note that the list may not be fully available or current immediately after switching the channel or starting a replay.
+
 ### CHAN [ + | - | &lt;number&gt; | &lt;name&gt; | &lt;id&gt; ]
 
 Switch channel up, down or to the given channel number, name or id. Without option (or after successfully switching to the channel) it returns the current channel number and name.

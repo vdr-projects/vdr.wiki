@@ -255,9 +255,11 @@
       this file after a recording has finished, and the entire file is read upon
       startup of VDR.</dd>
   <dt><h3>.update</h3></dt>
-  <dd>If this file is present in the video directory, its last modification time
-      will be used to trigger an update of the list of recordings in the
-      &quot;Recordings&quot; menu.</dd>
+  <dd>This file (in the video directory) will be touched whenever VDR makes
+      changes to the content of the directory. Its last modification time will
+      be used to trigger an update of the list of recordings in any VDRs that
+      use the same video directory. The file will be created if it doesn't
+      already exist.</dd>
 </dl>
 </section>
 <section>
@@ -284,7 +286,7 @@
 <table>
   <tr>
     <td>27 Dec 2021</td>
-    <td>2.6</td>
+    <td>2.7</td>
   </tr>
 </table>
 
