@@ -1,4 +1,3 @@
-# SVDRP help
 ## SVDRP commands
 ### AUDI [ &lt;number&gt; ]
 
