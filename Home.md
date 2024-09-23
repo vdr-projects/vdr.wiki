@@ -5,11 +5,11 @@ All wiki pages (except for this one) are [auto generated](https://github.com/vdr
 
 ## Table of contents
 
-* [VDR manual](VDR-manual)<sup>[1]</sup>
-* [VDR command reference](VDR-command-reference)<sup>[2]</sup>
-* [VDR file formats and conventions](VDR-file-formats-and-conventions)<sup>[3]</sup>
-* [svdrpsend command reference](svdrpsend-command-reference)<sup>[4]</sup>
-* [SVDRP help](SVDRP-help)<sup>[5]</sup>
+* [VDR Manual](VDR-Manual)<sup>[1]</sup>
+* [VDR Command Reference](VDR-Command-Reference)<sup>[2]</sup>
+* [VDR File Formats and Conventions](VDR-File-Formats-and-Conventions)<sup>[3]</sup>
+* [Svdrpsend Command Reference](Svdrpsend-Command-Reference)<sup>[4]</sup>
+* [SVDRP Help](SVDRP-help)<sup>[5]</sup>
 * [The VDR Plugin System](The-VDR-Plugin-System)<sup>[6]</sup>
 
 ## Sources
