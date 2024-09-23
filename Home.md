@@ -11,6 +11,7 @@ All wiki pages (except for this one) are [auto generated](https://github.com/vdr
 * [Svdrpsend Command Reference](Svdrpsend-Command-Reference)<sup>[4]</sup>
 * [SVDRP Help](SVDRP-help)<sup>[5]</sup>
 * [The VDR Plugin System](The-VDR-Plugin-System)<sup>[6]</sup>
+* [Version History](Version-History)
 
 ## Sources
 
