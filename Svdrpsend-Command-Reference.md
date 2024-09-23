@@ -42,7 +42,7 @@
 </section>
 <section>
 <h1>SEE ALSO</h1>
-<p><a href="VDR-command-reference">vdr(1)</a>, <a href="VDR-file-formats-and-conventions">vdr(5)</a></p>
+<p><a href="VDR-Command-Reference">vdr(1)</a>, <a href="VDR-File-Formats-and-Conventions">vdr(5)</a></p>
 </section>
 </div>
 <table>

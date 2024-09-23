@@ -72,7 +72,7 @@
                 (defined in 'keymacros.conf')
 
   Note that in normal viewing mode (no OSD active) the color keys can have user
-  defined functionality, as configured in '<a href="VDR-file-formats-and-conventions#key-macros">keymacros.conf</a>'.
+  defined functionality, as configured in '<a href="VDR-File-Formats-and-Conventions#key-macros">keymacros.conf</a>'.
   The default assignment is
 
     Red       Recordings menu
@@ -240,7 +240,7 @@
 
 ## Switching through channel groups
 
-  If the '<a href="VDR-file-formats-and-conventions#channels">channels.conf</a>' file contains "group separators" you can switch
+  If the '<a href="VDR-File-Formats-and-Conventions#channels">channels.conf</a>' file contains "group separators" you can switch
   through these groups by pressing the "Left" and "Right" key while no
   menu is being displayed. The channel display will show the name of the
   group, and if you press the "Ok" key while the group name is being
@@ -313,12 +313,12 @@
 
 ## Processing Recordings
 
-  The configuration file '<a href="VDR-file-formats-and-conventions#recording-commands">reccmds.conf</a>' can be used to define system commands
+  The configuration file '<a href="VDR-File-Formats-and-Conventions#recording-commands">reccmds.conf</a>' can be used to define system commands
   that can be applied to the recording that is currently highlighted in the
   "Recordings" menu. The "Red" key in the "Recordings" menu opens the "Recording
-  commands" menu if there are commands defined in the file '<a href="VDR-file-formats-and-conventions#recording-commands">reccmds.conf</a>'. Pressing
+  commands" menu if there are commands defined in the file '<a href="VDR-File-Formats-and-Conventions#recording-commands">reccmds.conf</a>'. Pressing
   one of the keys '1'..'9' in the "Recordings" menu executes the corresponding
-  command from '<a href="VDR-file-formats-and-conventions#recording-commands">reccmds.conf</a>' (see also "Executing system commands" below).
+  command from '<a href="VDR-File-Formats-and-Conventions#recording-commands">reccmds.conf</a>' (see also "Executing system commands" below).
 
 ## Replay Control
 
@@ -653,7 +653,7 @@ VDR version 2.6.6 added '/' to this list.
   within the current one; if the "Sub folder" option is set to "yes", this will
   be a folder that contains other folders (indicated by "..." following the
   folder name in the list). The "Yellow" key deletes the current folder (note
-  that this will merely delete the folder definition stored in '<a href="VDR-file-formats-and-conventions#folders">folders.conf</a>'
+  that this will merely delete the folder definition stored in '<a href="VDR-File-Formats-and-Conventions#folders">folders.conf</a>'
   and has no effect on existing timers or recordings). The "Blue" key can be
   used to edit an existing folder definition. The "Red" key opens a folder that
   contains sub folders, while pressing Ok selects the current folder. Once a
@@ -1322,20 +1322,20 @@ VDR version 2.6.6 added '/' to this list.
 ## Executing system commands
 
   The "VDR" menu option "Commands" allows you to execute any system commands
-  defined in the configuration file '<a href="VDR-file-formats-and-conventions#commands">commands.conf</a>' (see <a href="VDR-file-formats-and-conventions">vdr(5)</a> for details).
+  defined in the configuration file '<a href="VDR-File-Formats-and-Conventions#commands">commands.conf</a>' (see <a href="VDR-File-Formats-and-Conventions">vdr(5)</a> for details).
   The "Commands" option will only be present in the "VDR" menu if a valid
-  '<a href="VDR-file-formats-and-conventions#commands">commands.conf</a>' file containing at least one command definition has been
+  '<a href="VDR-File-Formats-and-Conventions#commands">commands.conf</a>' file containing at least one command definition has been
   found at program start.
 
   This feature can be used to do virtually anything, like checking for new
   mail, displaying the CPU temperature - you name it! All you need to do is
-  enter the necessary command definition into '<a href="VDR-file-formats-and-conventions#commands">commands.conf</a>' and implement
+  enter the necessary command definition into '<a href="VDR-File-Formats-and-Conventions#commands">commands.conf</a>' and implement
   the actual command that will be called. Such a command can typically be a
   shell script or a Perl program. Anything that command writes to stdout will
   be displayed on a result screen after executing the command. This screen will
   use a 'fixed' font so that you can generate formatted output. In order to
   avoid error messages going to stderr, command definitions should redirect
-  stderr to stdout (see <a href="VDR-file-formats-and-conventions">vdr(5)</a>).
+  stderr to stdout (see <a href="VDR-File-Formats-and-Conventions">vdr(5)</a>).
 
     WARNING: THE COMMANDS DEFINED IN 'commands.conf' WILL BE EXECUTED UNDER THE
     =======  SAME USER ID THAT VDR IS RUNNING WITH. BE VERY CAREFUL WHEN

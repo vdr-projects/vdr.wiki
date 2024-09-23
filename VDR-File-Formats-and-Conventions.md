@@ -1072,11 +1072,11 @@ Calendar: date;echo;cal
   <tr>
     <td>&lt;channel id&gt; </td>
     <td>is the &quot;channel ID&quot;, made up from the parameters defined in
-      '<a href="VDR-file-formats-and-conventions#channels">channels.conf</a>'</td>
+      '<a href="VDR-File-Formats-and-Conventions#channels">channels.conf</a>'</td>
   </tr>
   <tr>
     <td>&lt;channel name&gt; </td>
-    <td>is the &quot;name&quot; as in '<a href="VDR-file-formats-and-conventions#channels">channels.conf</a>' (for information only, may
+    <td>is the &quot;name&quot; as in '<a href="VDR-File-Formats-and-Conventions#channels">channels.conf</a>' (for information only, may
       be left out)</td>
   </tr>
   <tr>
@@ -1268,7 +1268,7 @@ Calendar: date;echo;cal
 </section>
 <section>
 <h1>SEE ALSO</h1>
-<p><a href="VDR-command-reference">vdr(1)</a></p>
+<p><a href="VDR-Command-Reference">vdr(1)</a></p>
 </section>
 <section>
 <h1>AUTHOR</h1>

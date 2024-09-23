@@ -191,7 +191,7 @@
 </dl>
 <p>If started without any options, vdr tries to read command line
     options from files named '*.conf' in the directory /etc/vdr/conf.d. Files
-    are read in alphabetical order. See <a href="VDR-file-formats-and-conventions">vdr(5)</a> for details.</p>
+    are read in alphabetical order. See <a href="VDR-File-Formats-and-Conventions">vdr(5)</a> for details.</p>
 </section>
 <section>
 <h1>SIGNALS</h1>
@@ -264,7 +264,7 @@
 </section>
 <section>
 <h1>SEE ALSO</h1>
-<p><a href="VDR-file-formats-and-conventions">vdr(5)</a>,<a href="svdrpsend-command-reference">svdrpsend(1)</a></p>
+<p><a href="VDR-File-Formats-and-Conventions">vdr(5)</a>,<a href="Svdrpsend-Command-Reference">svdrpsend(1)</a></p>
 </section>
 <section>
 <h1>AUTHOR</h1>
