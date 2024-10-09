@@ -9,7 +9,7 @@ All wiki pages (except for this one) are [auto generated](https://github.com/vdr
 * [VDR Command Reference](VDR-Command-Reference)<sup>[2]</sup>
 * [VDR File Formats and Conventions](VDR-File-Formats-and-Conventions)<sup>[3]</sup>
 * [Svdrpsend Command Reference](Svdrpsend-Command-Reference)<sup>[4]</sup>
-* [SVDRP Help](SVDRP-help)<sup>[5]</sup>
+* [SVDRP Help](SVDRP-Help)<sup>[5]</sup>
 * [The VDR Plugin System](The-VDR-Plugin-System)<sup>[6]</sup>
 * [Version History](Version-History)
 
