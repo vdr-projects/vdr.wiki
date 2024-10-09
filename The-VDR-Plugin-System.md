@@ -1,7 +1,7 @@
 
 
 <div>
-<h1>The VDR Plugin System</h1>
+
 
 <b>Version 2.7</b>
 <p>
@@ -26,7 +26,7 @@ The <i>internal</i> interface provides the plugin code access to VDR's internal 
 structures and allows it to hook itself into specific areas to perform special actions.
 
 <hr>
-<h1>Table Of Contents</h1>
+
 <ul>
 <li><a href="#part-i---the-external-interface">Part I - The External Interface</a>
 <ul>

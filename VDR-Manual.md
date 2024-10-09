@@ -1,6 +1,6 @@
-# Video Disk Recorder User's Manual
+**Video Disk Recorder User's Manual**
 
-# Version 2.7
+**Version 2.7**
 
 ## Remote Control Keys
 
