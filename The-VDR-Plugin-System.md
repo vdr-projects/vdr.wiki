@@ -3,9 +3,9 @@
 <div>
 
 
-<b>Version 2.7</b>
+<b>Version 2.7.8</b>
 <p>
-Copyright &copy; 2021 Klaus Schmidinger<br>
+Copyright &copy; 2026 Klaus Schmidinger<br>
 <a href="mailto:vdr@tvdr.de">vdr@tvdr.de</a><br>
 <a href="https://www.tvdr.de">www.tvdr.de</a>
 </div>
@@ -294,11 +294,6 @@ to make sure that the macros used here don't clash. How you do this is completel
 up to you. You could, for instance, prepend the macro with a <tt>'P'</tt>, as in
 <tt>P__I18N_H</tt>, or leave out the trailing <tt>_H</tt>, as in <tt>__I18N</tt>,
 or use a completely different way to make sure a header file is included only once.
-<p>
-The 'hello' example that comes with VDR makes use of <a href="#internationalization">internationalization</a>
-and implements a file named <tt>i18n.h</tt>. To make sure it won't clash with VDR's
-<tt>i18n.h</tt> it uses the macro <tt>_I18N__H</tt> (one underline at the beginning
-and two replacing the dot).
 
 <hr><h2>Construction and Destruction</h2>
 

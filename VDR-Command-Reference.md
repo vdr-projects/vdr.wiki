@@ -168,15 +168,6 @@
       transponder data, but for security reasons vdr can switch to a lesser
       privileged user id during normal operation. <i>user</i> can be a user name
       or a numerical id.</dd>
-  <dt><h3>--updindex=rec</h3></dt>
-  <dd>Update the index file for the given recording. <i>rec</i> must be the full
-      path name of an existing recording. The recording must be in TS format. If
-      the recording already has an index file, it will be checked whether it is
-      complete, and will be updated if it isn't. If there is no index file yet,
-      a new one will be generated. The program will return immediately after
-      updating the index. Note that using this option while another instance of
-      VDR is currently replaying the given recording, or if the recording has
-      not been finished yet, may lead to unexpected results.</dd>
   <dt><h3>--userdump</h3></dt>
   <dd>Allow coredumps if -u is given (only for debugging).</dd>
   <dt><h3>--vfat</h3></dt>
@@ -277,7 +268,7 @@
 </section>
 <section>
 <h1>COPYRIGHT</h1>
-<p>Copyright &#x00A9; 2021 Klaus Schmidinger.</p>
+<p>Copyright &#x00A9; 2026 Klaus Schmidinger.</p>
 <p>This is free software; see the source for copying conditions.
     There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
     PARTICULAR PURPOSE.</p>
@@ -285,8 +276,8 @@
 </div>
 <table>
   <tr>
-    <td>27 Dec 2021</td>
-    <td>2.7</td>
+    <td>21 Jan 2026</td>
+    <td>2.7.8</td>
   </tr>
 </table>
 

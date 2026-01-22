@@ -89,7 +89,7 @@ Create a new channel. Settings must be in the same format as returned by the LST
 
 ### NEWT &lt;settings&gt;
 
-Create a new timer. Settings must be in the same format as returned by the LSTT command.
+Create a new timer. Settings must be in the same format as returned by the LSTT command. If a timer with the same channel, day, start and stop time already exists, the data of the existing timer is returned with code 550.
 
 ### NEXT [ abs | rel ]
 
@@ -99,9 +99,9 @@ Show the next timer event. If no option is given, the output will be in human re
 
 Used by peer-to-peer connections between VDRs to keep the connection from timing out. May be used at any time and simply returns a line of the form '&lt;hostname&gt; is alive'.
 
-### PLAY &lt;id&gt; [ begin | &lt;position&gt; ]
+### PLAY [ &lt;id&gt; [ begin | &lt;position&gt; ] ]
 
-Play the recording with the given id. Before a recording can be played, an LSTR command should have been executed in order to retrieve the recording ids. The keyword 'begin' plays the recording from its very beginning, while a &lt;position&gt; (given as hh:mm:ss[.ff] or framenumber) starts at that position. If neither 'begin' nor a &lt;position&gt; are given, replay is resumed at the position where any previous replay was stopped, or from the beginning by default. To control or stop the replay session, use the usual remote control keypresses via the HITK command.
+Play the recording with the given id. Before a recording can be played, an LSTR command should have been executed in order to retrieve the recording ids. The keyword 'begin' plays the recording from its very beginning, while a &lt;position&gt; (given as hh:mm:ss[.ff] or framenumber) starts at that position. If neither 'begin' nor a &lt;position&gt; are given, replay is resumed at the position where any previous replay was stopped, or from the beginning by default. To control or stop the replay session, use the usual remote control keypresses via the HITK command. Without any parameters PLAY returns the id and title of the recording that is currently being played (if any).
 
 ### PLUG &lt;name&gt; [ help | main ] [ &lt;command&gt; [ &lt;options&gt; ]]
 

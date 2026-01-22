@@ -933,20 +933,20 @@ Calendar: date;echo;cal
   </tr>
   <tr>
     <td><b>O</b></td>
-    <td>&lt;errors&gt;</td>
+    <td>&lt;errors&gt; [ &lt;tmperrors&gt; ]</td>
   </tr>
   <tr>
     <td><b>@</b></td>
     <td>&lt;auxiliary data&gt;</td>
   </tr>
 </table>
-<p>The 'O' tag contains the number of errors that occurred during
-    recording. If it is zero, the recording can be safely considered error free.
-    The higher the value, the more damaged the recording is. If this is an
-    edited recording, the number of errors is that of the edited recording, if
-    the index of the original recording contains error indicators (i.e. the
-    original recording's index was created with VDR version 2.7.2 or later).
-    Otherwise it's the number of errors in the original recording.</p>
+<p>The 'O' tag contains the total number of errors that occurred
+    during recording. If it is zero, the recording can be safely considered
+    error free. The higher the value, the more damaged the recording is. If the
+    video data stream was broken while recording, tmperrors contains the
+    estimated number of missed frames. If the recording was later continued,
+    errors will contain the exact number of missing frames, and tmperrors will
+    be removed.</p>
 </section>
 <section>
 <h2>RESUME</h2>
@@ -1283,7 +1283,7 @@ Calendar: date;echo;cal
 </section>
 <section>
 <h1>COPYRIGHT</h1>
-<p>Copyright &#x00A9; 2021 Klaus Schmidinger.</p>
+<p>Copyright &#x00A9; 2026 Klaus Schmidinger.</p>
 <p>This is free software; see the source for copying conditions.
     There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
     PARTICULAR PURPOSE.</p>
@@ -1291,8 +1291,8 @@ Calendar: date;echo;cal
 </div>
 <table>
   <tr>
-    <td>27 Dec 2021</td>
-    <td>2.7</td>
+    <td>21 Jan 2026</td>
+    <td>2.7.8</td>
   </tr>
 </table>
 

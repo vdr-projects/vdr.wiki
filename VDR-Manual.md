@@ -1,6 +1,6 @@
 **Video Disk Recorder User's Manual**
 
-**Version 2.7**
+**Version 2.7.8**
 
 ## Remote Control Keys
 
@@ -321,6 +321,21 @@
   commands" menu if there are commands defined in the file '<a href="VDR-File-Formats-and-Conventions#recording-commands">reccmds.conf</a>'. Pressing
   one of the keys '1'..'9' in the "Recordings" menu executes the corresponding
   command from '<a href="VDR-File-Formats-and-Conventions#recording-commands">reccmds.conf</a>' (see also "Executing system commands" below).
+
+## Restoring deleted recordings
+
+  If a recording has been deleted, it can be restored within the retention
+  period defined in "Setup/Miscellaneous/Deleted recordings retention".
+  To enter the list of deleted recordings press the "Red" key in the "Setup"
+  menu and navigate to the recording you want to restore. Press the "Green"
+  key to restore the recording. The "Yellow" key will permanently delete
+  the selected recording by physically removing it from the disk (this
+  operation can not be undone!).
+  Inside the "Deleted recordings" menu the "Red" key switches to the list
+  of recordings. After switching from "Deleted recordings" to "Recordings"
+  the "Red" key becomes a toggle switch between the two menus. Once you
+  close these menus it falls back to its normal function in the "Recordings"
+  menu.
 
 ## Replay Control
 
@@ -1288,6 +1303,13 @@ VDR version 2.6.6 added '/' to this list.
                            If the remote control in use has a repeat delta that is
                            longer than that given in this parameter, that longer delta
                            will prevail.
+
+    Deleted recordings retention = 0
+                           The time (in days) before a deleted recording is actually
+                           removed from the disk (unless the disk runs full while
+                           recording). With the default value of 0 deleted recordings
+                           can be removed after 5 minutes.
+
     Initial channel =      The channel ID of the channel that shall be tuned to when
                            VDR starts. Default is empty, which means that it will
                            tune to the channel that was on before VDR was stopped.

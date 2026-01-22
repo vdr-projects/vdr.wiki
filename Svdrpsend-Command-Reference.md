@@ -47,8 +47,8 @@
 </div>
 <table>
   <tr>
-    <td>27 Dec 2021</td>
-    <td>2.7</td>
+    <td>21 Jan 2026</td>
+    <td>2.7.8</td>
   </tr>
 </table>
 
