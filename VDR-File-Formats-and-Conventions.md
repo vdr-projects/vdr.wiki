@@ -1146,7 +1146,7 @@ Calendar: date;echo;cal
   </tr>
   <tr>
     <td>&lt;descr&gt; </td>
-    <td>is the description of this stream component</td>
+    <td>is the description of this stream component (if any)</td>
   </tr>
   <tr>
     <td>&lt;vps time&gt; </td>
@@ -1159,6 +1159,8 @@ Calendar: date;echo;cal
       <i>epg.data</i> file.</td>
   </tr>
 </table>
+<p>The special &quot;&lt;stream&gt; &lt;type&gt;&quot; string of
+    &quot;0 00&quot; is used to encode the language of title and short text.</p>
 <p>This file will be read at program startup in order to restore the
     results of previous EPG scans.</p>
 <p>Note that the <b>event id</b> that comes from the DVB data stream
@@ -1291,8 +1293,8 @@ Calendar: date;echo;cal
 </div>
 <table>
   <tr>
-    <td>21 Jan 2026</td>
-    <td>2.7.8</td>
+    <td>06 Feb 2026</td>
+    <td>2.7.9</td>
   </tr>
 </table>
 

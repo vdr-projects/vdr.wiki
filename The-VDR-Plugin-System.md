@@ -3,7 +3,7 @@
 <div>
 
 
-<b>Version 2.7.8</b>
+<b>Version 2.7.9</b>
 <p>
 Copyright &copy; 2026 Klaus Schmidinger<br>
 <a href="mailto:vdr@tvdr.de">vdr@tvdr.de</a><br>
@@ -1142,7 +1142,7 @@ When accessing global data structures, proper locking is absolutely necessary.
 There are several macros that allow for easy locking and unlocking. They all
 follow the naming convention <tt>LOCK_*_READ|WRITE</tt>, where <tt>'*'</tt> is the name
 of the global data structure, which can be one of <tt>TIMERS</tt>, <tt>CHANNELS</tt>,
-<tt>RECORDINGS</tt> or <tt>SCHEDULES</tt>. To implicitly avoid deadlocks in case you
+<tt>RECORDINGS</tt>, <tt>DELETEDRECORDINGS</tt> or <tt>SCHEDULES</tt>. To implicitly avoid deadlocks in case you
 need to lock more than one structure, always make sure you use these macros in
 this sequence!
 <p>
