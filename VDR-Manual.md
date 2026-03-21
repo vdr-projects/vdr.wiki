@@ -1,6 +1,6 @@
 **Video Disk Recorder User's Manual**
 
-**Version 2.7.9**
+**Version 2.8.1**
 
 ## Remote Control Keys
 
@@ -363,6 +363,7 @@
               and then press "Left" or "Right" to jump relative to the current
               position, "Up" to jump to an absolute position, and "Down" to
               jump and pause at an absolute position.
+              The time is entered as hh:mm.
     - Green
       Yellow  Skips about 60 seconds back or forward.
               Pressing and holding down the key performs the function until
@@ -1342,6 +1343,23 @@ VDR version 2.6.6 added '/' to this list.
                            with the source appended to them, as in "ZDF (S)" (if the
                            option is set to "type), or "ZDF (S19.2E)" (if it is set to
                            "full"), where 'S' stands for "Satellite".
+
+    Open Recordings menu at last replayed = no
+                           If set to 'yes', opening the "Recordings" menu via the
+                           "Recordings" key on the remote control (or a key macro that
+                           uses it) positions the cursor on the the most recently
+                           played recording, opening all intermediate folders as
+                           necessary. By default ('no'), as well as when opening
+                           the "Recordings" menu via the main menu, the top level
+                           folder of the video directory is opened, with the cursor
+                           positioned at the sub folder (if any) containing that
+                           recording. The most recently played recording can then be
+                           reached by repeatedly pressing "Ok".
+                           Also, with this option set to 'yes', when opening any
+                           sub folder of the "Recordings" menu, the cursor will
+                           be automatically positioned on the most recently played
+                           recording in that folder, or the sub folder (if any)
+                           containing that recording.
 
     Emergency exit = yes   If, for some reason, a recording fails because the video
                            data stream is broken, or the CAM doesn't decrypt etc.,
