@@ -3,7 +3,7 @@
 <div>
 
 
-<b>Version 2.8.1</b>
+<b>Version 2.8.2</b>
 <p>
 Copyright &copy; 2026 Klaus Schmidinger<br>
 <a href="mailto:vdr@tvdr.de">vdr@tvdr.de</a><br>
@@ -1857,6 +1857,23 @@ virtual bool SetChannelDevice(const cChannel *Channel, bool LiveView);
 These functions will be called with the desired source or channel and shall return whether
 this device can provide the requested source or channel and whether tuning to it was successful,
 respectively.
+<p>
+If this device should be able to receive multiple channels from a given source in parallel,
+two further functions shall be implemented as well.
+Typically, those are multiplexed channels from a satellite transponder or inside a bouquet from
+aerial tv transmission.
+
+<pre>
+virtual bool IsTunedToTransponder(const cChannel *Channel) const;
+virtual bool MaySwitchTransponder(const cChannel *Channel) const;
+</pre>
+
+To implement power saving features for idling devices, overload the following class member:
+
+<pre>
+virtual void SetPowerSaveMode(bool On);
+</pre>
+
 <p>
 <b>Audio selection</b>
 <p>

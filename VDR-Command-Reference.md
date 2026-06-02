@@ -276,8 +276,8 @@
 </div>
 <table>
   <tr>
-    <td>21 Mar 2026</td>
-    <td>2.8.1</td>
+    <td>01 Jun 2026</td>
+    <td>2.8.2</td>
   </tr>
 </table>
 
