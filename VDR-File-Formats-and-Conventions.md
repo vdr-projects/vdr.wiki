@@ -814,7 +814,7 @@ Calendar: date;echo;cal
     &quot;Recordings&quot; menu. The syntax is exactly the same as described for
     the file <i>commands.conf</i>. When executing a command, the directory name
     of the recording will be appended to the command string, separated by a
-    blank and enclosed in single quotes.</p>
+    blank and enclosed in double quotes.</p>
 </section>
 <section>
 <h2>SVDRP HOSTS</h2>
@@ -1293,8 +1293,8 @@ Calendar: date;echo;cal
 </div>
 <table>
   <tr>
-    <td>01 Jun 2026</td>
-    <td>2.8.2</td>
+    <td>26 Sep 2026</td>
+    <td>2.8.3</td>
   </tr>
 </table>
 

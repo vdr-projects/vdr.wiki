@@ -1,6 +1,6 @@
 **Video Disk Recorder User's Manual**
 
-**Version 2.8.2**
+**Version 2.8.3**
 
 ## Remote Control Keys
 
@@ -478,6 +478,12 @@
                stop time of the programme, just in case there is no real VPS data
                available at the time of recording, so VDR has to fall back to
                normal timer recording.
+               If "Setup/Recording/Use VPS" is set to no and the timer has been
+               created from an event that has a VPS time, turning this option on
+               here will automatically set the start/stop times from the event's
+               VPS time. Turning this option off again (without closing the menu)
+               will restore the previous start/stop times (which may have margins
+               at the beginning and end).
     Priority:  The Priority (0..99) is used to decide which timer shall be
                started in case there are two or more timers with the exact same
                start time. The first timer in the list with the highest Priority
@@ -944,11 +950,6 @@ VDR version 2.6.6 added '/' to this list.
                            a 4:3 tv set ("pan & scan", "letterbox" or "center cut out").
                            This option is only available if "Video format" is set to
                            4:3. Applies only to SD output devices.
-
-    Use Dolby Digital = yes
-                           Controls whether Dolby Digital tracks appear in the "Audio"
-                           menu. This is useful if you don't have the equipment to
-                           replay Dolby Digital audio.
 
     Update channels = 5    Controls the automatic channel update function. '0' means
                            no update, '1' will only update channel names, '2' will

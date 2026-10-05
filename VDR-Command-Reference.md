@@ -123,6 +123,10 @@
   <dd>Mute audio of the primary DVB device at startup.</dd>
   <dt><h3>--no-kbd</h3></dt>
   <dd>Don't use the keyboard as an input device.</dd>
+  <dt><h3>--pes2ts</h3></dt>
+  <dd>Convert a PES recording to TS. Must be followed by the names of the PES
+      and the TS recording (&quot;*.rec&quot;). The files in the TS directory
+      will be overwritten.</dd>
   <dt><h3>-p port, --port=port</h3></dt>
   <dd>Use <i>port</i> for SVDRP. A value of <b>0</b> turns off SVDRP. The
       default SVDRP port is <b>6419</b>. You need to edit the file
@@ -230,6 +234,9 @@
   <dt><h3>index</h3></dt>
   <dd>Contains the file number, offset and type of each frame of the
     recording.</dd>
+  <dt><h3>folders.conf</h3></dt>
+  <dd>Contains the definitions of folders that can be used in the &quot;Edit
+      timer&quot; menu.</dd>
   <dt><h3>remote.conf</h3></dt>
   <dd>Contains the key assignments for the remote control.</dd>
   <dt><h3>keymacros.conf</h3></dt>
@@ -276,8 +283,8 @@
 </div>
 <table>
   <tr>
-    <td>01 Jun 2026</td>
-    <td>2.8.2</td>
+    <td>26 Sep 2026</td>
+    <td>2.8.3</td>
   </tr>
 </table>
 

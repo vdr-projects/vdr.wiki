@@ -3,7 +3,7 @@
 <div>
 
 
-<b>Version 2.8.2</b>
+<b>Version 2.8.3</b>
 <p>
 Copyright &copy; 2026 Klaus Schmidinger<br>
 <a href="mailto:vdr@tvdr.de">vdr@tvdr.de</a><br>
