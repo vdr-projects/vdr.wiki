@@ -1293,8 +1293,8 @@ Calendar: date;echo;cal
 </div>
 <table>
   <tr>
-    <td>26 Sep 2026</td>
-    <td>2.8.3</td>
+    <td>27 Oct 2026</td>
+    <td>2.8.4</td>
   </tr>
 </table>
 
